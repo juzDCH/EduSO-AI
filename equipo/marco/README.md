@@ -5,7 +5,10 @@
 
 ## Estado actual (27/11/2026)
 
-`src/modules/processes.py` y `src/modules/memory.py` están vacíos. El contrato `ResultadoOperacion` ya existe y el catálogo los muestra como `listo=False`. El resto del proyecto ya funciona: tutor, frontend y documentación.
+`SimuladorProcesos` y `LaboratorioMemoria` están implementados. El catálogo los muestra como `listo=True` y la interfaz de Antonio los usa.
+
+- Procesos: `crear(nombre)`, `transicionar(proceso_id, destino)`, `consultar()`.
+- Memoria: `asignar(proceso_id, megabytes)`, `liberar(bloque_id)`, `consultar()`. La capacidad es `CAPACIDAD_MB` (100).
 
 ## Qué tienes que hacer
 

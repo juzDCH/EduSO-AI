@@ -5,7 +5,7 @@
 
 ## Estado de los módulos
 
-`src/modules/terminal.py` y `src/modules/quizzes.py` implementan la terminal y los retos. Antonio puede conectar estas API a las páginas de Streamlit.
+`src/modules/terminal.py` y `src/modules/quizzes.py` implementan la terminal y los retos. La interfaz ya los usa desde `app.py`.
 
 ## Qué tienes que hacer
 

@@ -2,6 +2,8 @@
 
 Este documento deja alcance, archivos, contrato de integración y criterios de terminado para que el equipo avance en paralelo.
 
+**Estado al 01/12/2026:** tutor, procesos, memoria, terminal y retos ya están en la aplicación. Las secciones de abajo conservan el encargo original. El estado vivo está en `ESTADO_PROYECTO.md`.
+
 ## Dante — IA y backend del tutor
 
 **Archivos:** `data/dataset.csv`, `src/preprocess.py`, `src/train.py`, `src/predictor.py`, `src/knowledge_base.py`, `src/services/tutor.py`.

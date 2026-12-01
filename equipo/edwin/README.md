@@ -5,7 +5,7 @@
 
 ## Estado actual (27/11/2026)
 
-El tutor (Dante), el frontend base (Antonio) y la documentación técnica están integrados en `main`. Los simuladores y la terminal siguen pendientes (Marco y Nicol). Hay 17 pruebas automáticas y la app arranca con `streamlit run app.py`.
+El tutor, los simuladores de procesos y memoria, la terminal, los retos y la interfaz están en la aplicación. Hay 38 pruebas automáticas y la app arranca con `streamlit run app.py`. Falta verificar la instalación limpia, documentar la demo, confirmar U1–U5 y coordinar la validación.
 
 ## Qué tienes que hacer
 
