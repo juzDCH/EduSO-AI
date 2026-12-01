@@ -28,9 +28,9 @@ El modelo **clasifica**; no genera texto. El contenido educativo se edita en `sr
 
 ## Datos y artefactos
 
-- `data/dataset.csv`: 300 preguntas educativas (60 por tema).
-- `data/ejemplos_fuera_de_tema.csv`: 60 ejemplos para la clase `otros`.
-- `data/sondas_fuera_de_tema.csv`: 23 sondas que solo se usan para evaluar el umbral.
+- `data/dataset.csv`: 360 preguntas educativas (72 por tema).
+- `data/ejemplos_fuera_de_tema.csv`: 72 ejemplos para la clase `otros`.
+- `data/sondas_fuera_de_tema.csv`: 27 sondas que solo se usan para evaluar el umbral.
 - `models/modelo_nlp.joblib`: pipeline entrenado que consume el predictor.
 - `reports/`: métricas, matriz de confusión, comparación de modelos, umbral, palabras por tema, muestra de preprocesamiento y errores del holdout. Se regeneran con `python -m src.train`.
 

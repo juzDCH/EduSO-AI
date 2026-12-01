@@ -55,7 +55,7 @@ EduSO-AI/
 ├── app.py                      # frontend Streamlit
 ├── pages/                      # espacio para páginas adicionales
 ├── data/
-│   ├── dataset.csv             # 300 preguntas educativas (60 por tema)
+│   ├── dataset.csv             # 360 preguntas educativas (72 por tema)
 │   ├── ejemplos_fuera_de_tema.csv
 │   └── sondas_fuera_de_tema.csv
 ├── models/modelo_nlp.joblib
@@ -81,10 +81,10 @@ EduSO-AI/
 
 ## Modelo y resultados
 
-- **Datos:** 300 preguntas educativas (60 por tema) + 60 ejemplos de rechazo; 23 sondas externas para el umbral.
+- **Datos:** 360 preguntas educativas (72 por tema) + 72 ejemplos de rechazo; 27 sondas externas para el umbral.
 - **Validación:** holdout estratificado 80/20 (semilla 42) y validación cruzada de 5 pliegues.
-- **Resultados:** F1 macro en validación cruzada **0.858 ± 0.039**; holdout accuracy **0.764** y F1 **0.763**.
-- **Umbral de confianza:** **0.35**, con cobertura 88.7 %, acierto 92.1 % entre las preguntas respondidas y 0 % de aceptación de sondas fuera de tema.
+- **Resultados:** F1 macro en validación cruzada **0.881 ± 0.014**; holdout accuracy **0.920** y F1 **0.920**.
+- **Umbral de confianza:** **0.35**, con cobertura 88.1 %, acierto 94.6 % entre las preguntas respondidas y 7.4 % de aceptación de sondas fuera de tema.
 
 Son métricas internas sobre un dataset propio y pequeño; **no son validación externa**. Cada ejecución de `python -m src.train` regenera `reports/` completo.
 

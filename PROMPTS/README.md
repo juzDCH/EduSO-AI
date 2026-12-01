@@ -6,7 +6,7 @@ Lee este archivo después de clonar el repositorio. Aquí está qué ya existe, 
 
 | Integrante | Entrega | Ya existe | Falta | Estado |
 | --- | --- | --- | --- | --- |
-| **Dante** | IA y servicio del tutor | Dataset de 300 preguntas + 60 de rechazo, preprocesamiento, modelo TF-IDF + Regresión Logística, umbral 0.35, servicio, 17 pruebas y `docs/MODELO.md`. | Confirmar U1–U5; ampliar con preguntas reales; revisar confusiones. | **Base cerrada** |
+| **Dante** | IA y servicio del tutor | Dataset de 360 preguntas + 72 de rechazo, preprocesamiento visible en el tutor, modelo TF-IDF + Regresión Logística, umbral 0.35, servicio, pruebas y `docs/MODELO.md`. | Confirmar U1–U5 con el programa oficial; ampliar cuando haya preguntas reales de estudiantes. | **Base cerrada** |
 | **Antonio** | Frontend Streamlit | Inicio, cinco temas, exploración, paso al tutor, estados de módulos y AppTest. | Integrar procesos, memoria, terminal y retos; diseño y páginas. | **Base lista** |
 | **Marco** | Procesos y memoria RAM | Contrato `ResultadoOperacion`; catálogo en “En desarrollo”. | Simuladores, pruebas, `listo=True`. | **Pendiente** |
 | **Nicol** | Terminal y retos | Contrato `ResultadoOperacion`; catálogo en “En desarrollo”. | Terminal ficticia, retos, puntaje, pruebas. | **Pendiente** |

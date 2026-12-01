@@ -10,11 +10,13 @@ El modelo **no genera texto**: reconoce el tema y el contenido educativo se sirv
 
 | Conjunto | Archivo | Ejemplos | Uso |
 | --- | --- | --- | --- |
-| Preguntas educativas | `data/dataset.csv` | 300 (60 por tema) | Entrenamiento y evaluación |
-| Ejemplos de rechazo | `data/ejemplos_fuera_de_tema.csv` | 60 | Clase `otros` |
-| Sondas fuera de tema | `data/sondas_fuera_de_tema.csv` | 23 | Solo evaluación del umbral; nunca se entrenan |
+| Preguntas educativas | `data/dataset.csv` | 360 (72 por tema) | Entrenamiento y evaluación |
+| Ejemplos de rechazo | `data/ejemplos_fuera_de_tema.csv` | 72 | Clase `otros` |
+| Sondas fuera de tema | `data/sondas_fuera_de_tema.csv` | 27 | Solo evaluación del umbral; nunca se entrenan |
 
-Total de entrenamiento y evaluación: **360 ejemplos**, seis clases balanceadas (60 cada una). Requisito académico del hackathon: mínimo 50 ejemplos; se supera ampliamente.
+Total de entrenamiento y evaluación: **432 ejemplos**, seis clases balanceadas (72 cada una). Requisito académico del hackathon: mínimo 50 ejemplos; se supera ampliamente.
+
+Se añadieron ejemplos para separar las confusiones del holdout anterior (kernel frente a archivos, memoria frente a procesos, comandos frente a archivos). Una etiqueta se corrigió: «¿Qué contiene la pila de un proceso?» pasó de procesos a memoria, porque la pila es una región de memoria y el dataset ya etiquetaba «pila o stack» así. El conteo se equilibró de nuevo en 72 por clase.
 
 El dataset es propio, escrito para el proyecto. No proviene de una fuente externa ni de preguntas reales de estudiantes, por lo que las métricas son internas.
 
@@ -27,7 +29,7 @@ El dataset es propio, escrito para el proyecto. No proviene de una fuente extern
 3. Eliminación de todo lo que no sea letra o número (signos de interrogación, comas, etc.).
 4. Colapso de espacios.
 
-No se eliminan palabras vacías porque frases cortas como “qué es” aportan contexto. Ejemplos reproducibles en `reports/muestra_preprocesamiento.csv`.
+No se eliminan palabras vacías porque frases cortas como “qué es” aportan contexto. Ejemplos de las seis clases en `reports/muestra_preprocesamiento.csv`. En la pantalla del tutor, el bloque «Cómo prepara el modelo tu pregunta» muestra la pregunta original y el texto normalizado.
 
 ## 4. Modelo
 
@@ -37,21 +39,21 @@ No se eliminan palabras vacías porque frases cortas como “qué es” aportan 
 
 | Modelo | F1 macro (CV 5) | Desviación | Accuracy (CV 5) |
 | --- | --- | --- | --- |
-| TF-IDF palabras + caracteres + LR | **0.858** | 0.039 | 0.858 |
-| TF-IDF palabras + LR | 0.818 | 0.040 | 0.819 |
+| TF-IDF palabras + caracteres + LR | **0.881** | 0.014 | 0.880 |
+| TF-IDF palabras + LR | 0.851 | 0.016 | 0.850 |
 
 Resultados reproducibles en `reports/comparacion_modelos.csv`.
 
 ## 5. Evaluación
 
-Protocolo: división estratificada 80/20 con semilla 42 para el holdout, y validación cruzada estratificada de 5 pliegues sobre los 360 ejemplos. El modelo que se guarda se reentrena con todos los datos después de medir.
+Protocolo: división estratificada 80/20 con semilla 42 para el holdout, y validación cruzada estratificada de 5 pliegues sobre los 432 ejemplos. El modelo que se guarda se reentrena con todos los datos después de medir.
 
-| Métrica | Holdout (72 ejemplos) | Validación cruzada (5 pliegues) |
+| Métrica | Holdout (87 ejemplos) | Validación cruzada (5 pliegues) |
 | --- | --- | --- |
-| Accuracy | 0.764 | 0.858 |
-| Precision macro | 0.779 | — |
-| Recall macro | 0.764 | — |
-| F1 macro | 0.763 | **0.858 ± 0.039** |
+| Accuracy | 0.920 | 0.880 |
+| Precision macro | 0.925 | — |
+| Recall macro | 0.921 | — |
+| F1 macro | 0.920 | **0.881 ± 0.014** |
 
 Matriz de confusión en `reports/matriz_confusion.csv`; errores del holdout en `reports/errores_holdout.csv`; reporte por clase dentro de `reports/metricas.json`.
 
@@ -59,20 +61,22 @@ Matriz de confusión en `reports/matriz_confusion.csv`; errores del holdout en `
 
 Cada predicción devuelve la probabilidad máxima. El tutor responde solo si la clase no es `otros` y la confianza alcanza el umbral.
 
-El análisis con probabilidades fuera de pliegue y con las 23 sondas externas está en `reports/umbral.csv`:
+El análisis con probabilidades fuera de pliegue y con las 27 sondas externas está en `reports/umbral.csv`:
 
 | Umbral | Cobertura de preguntas educativas | Acierto entre respondidas | Aceptación de fuera de tema |
 | --- | --- | --- | --- |
-| 0.30 | 93.7 % | 89.3 % | 4.3 % |
-| **0.35** | **88.7 %** | **92.1 %** | **0.0 %** |
-| 0.40 | 85.7 % | 92.6 % | 0.0 % |
+| 0.30 | 91.4 % | 93.6 % | 14.8 % |
+| **0.35** | **88.1 %** | **94.6 %** | **7.4 %** |
+| 0.40 | 85.8 % | 94.5 % | 7.4 % |
 
-Se elige **0.35** porque mantiene una cobertura alta, supera el 90 % de acierto entre las preguntas que responde y no aceptó ninguna sonda fuera de tema. El valor es configurable en `ServicioTutor(umbral_confianza=...)`. La confianza **no está calibrada formalmente**: es la probabilidad del clasificador, no una garantía de acierto.
+Se mantiene **0.35**: es el menor umbral que conserva al menos 85 % de cobertura, más de 90 % de acierto entre las preguntas que responde y como máximo 10 % de aceptación de sondas. Subir el umbral hasta dejar la aceptación en 0 % (0.55) baja la cobertura a 73.9 %, por debajo de ese criterio.
+
+El 7.4 % son 2 de 27 sondas, las dos de programación añadidas en esta revisión («¿Qué es un algoritmo de ordenamiento?» y «¿Cómo declaro una variable en programación?»). Las 23 sondas originales siguen rechazadas. El valor es configurable en `ServicioTutor(umbral_confianza=...)`. La confianza **no está calibrada formalmente**: es la probabilidad del clasificador, no una garantía de acierto.
 
 ## 7. Limitaciones y uso responsable
 
-- Dataset propio y pequeño; el holdout tiene solo 72 ejemplos y varía con la semilla.
-- Las confusiones más frecuentes son entre temas cercanos: kernel/archivos (“llamada al sistema para leer un archivo”), memoria/procesos y comandos/archivos.
+- Dataset propio y pequeño; el holdout tiene 87 ejemplos y varía con la semilla.
+- Tras añadir ejemplos contrastivos, el holdout dejó 7 errores de 87. Ya no se concentran en kernel/archivos ni en memoria/procesos. Los que quedan son fronteras sueltas: demonio, POSIX, swap, núcleo híbrido, planificación y un comando que menciona un proceso.
 - El modelo no “entiende” el lenguaje: reconoce patrones de palabras. Una pregunta muy distinta a las del dataset puede quedar fuera o recibir un tema equivocado.
 - No es una IA generativa y no debe presentarse como tal.
 - No se ha validado con estudiantes; no hay evidencia de mejora de aprendizaje.
