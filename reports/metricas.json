@@ -1,9 +1,9 @@
 {
-  "generado_utc": "2026-11-28T04:02:21.228258+00:00",
+  "generado_utc": "2026-12-01T04:39:50.122186+00:00",
   "dataset": "data\\dataset.csv",
-  "total_ejemplos": 360,
-  "ejemplos_entrenamiento": 288,
-  "ejemplos_prueba": 72,
+  "total_ejemplos": 432,
+  "ejemplos_entrenamiento": 345,
+  "ejemplos_prueba": 87,
   "semilla": 42,
   "proporcion_prueba": 0.2,
   "intenciones": [
@@ -15,150 +15,150 @@
     "procesos"
   ],
   "ejemplos_por_intencion": {
-    "archivos": 60,
-    "comandos": 60,
-    "kernel": 60,
-    "memoria": 60,
-    "otros": 60,
-    "procesos": 60
+    "archivos": 72,
+    "comandos": 72,
+    "kernel": 72,
+    "memoria": 72,
+    "otros": 72,
+    "procesos": 72
   },
   "validacion_cruzada": {
     "pliegues": 5,
     "modelo": "tfidf_palabras_caracteres_lr",
-    "f1_macro_media": 0.8581141483315395,
-    "f1_macro_desviacion": 0.03931046667467475,
-    "accuracy_media": 0.8583333333333334
+    "f1_macro_media": 0.8810760760820087,
+    "f1_macro_desviacion": 0.01393010861548182,
+    "accuracy_media": 0.8796311146752205
   },
   "comparacion_modelos": [
     {
       "modelo": "tfidf_palabras_caracteres_lr",
-      "f1_macro_media": 0.8581141483315395,
-      "f1_macro_desviacion": 0.03931046667467475,
-      "accuracy_media": 0.8583333333333334
+      "f1_macro_media": 0.8810760760820087,
+      "f1_macro_desviacion": 0.01393010861548182,
+      "accuracy_media": 0.8796311146752205
     },
     {
       "modelo": "tfidf_palabras_lr",
-      "f1_macro_media": 0.8180910946273265,
-      "f1_macro_desviacion": 0.03957064336164026,
-      "accuracy_media": 0.8194444444444444
+      "f1_macro_media": 0.8508487810236975,
+      "f1_macro_desviacion": 0.016367961583030163,
+      "accuracy_media": 0.8495589414595027
     }
   ],
   "modelo_elegido": "tfidf_palabras_caracteres_lr",
-  "accuracy": 0.7638888888888888,
-  "precision_macro": 0.7794719169719171,
-  "recall_macro": 0.763888888888889,
-  "f1_macro": 0.7628256928256928,
+  "accuracy": 0.9195402298850575,
+  "precision_macro": 0.9250000000000002,
+  "recall_macro": 0.9206349206349208,
+  "f1_macro": 0.9197160081846771,
   "reporte_por_intencion": {
     "archivos": {
-      "precision": 0.6923076923076923,
-      "recall": 0.75,
-      "f1-score": 0.72,
-      "support": 12.0
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1-score": 0.9333333333333333,
+      "support": 14.0
     },
     "comandos": {
       "precision": 1.0,
-      "recall": 0.8333333333333334,
-      "f1-score": 0.9090909090909091,
-      "support": 12.0
+      "recall": 0.9285714285714286,
+      "f1-score": 0.9629629629629629,
+      "support": 14.0
     },
     "kernel": {
-      "precision": 0.875,
-      "recall": 0.5833333333333334,
-      "f1-score": 0.7,
-      "support": 12.0
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1-score": 0.8888888888888888,
+      "support": 15.0
     },
     "memoria": {
-      "precision": 0.6666666666666666,
-      "recall": 0.6666666666666666,
-      "f1-score": 0.6666666666666666,
-      "support": 12.0
+      "precision": 0.9333333333333333,
+      "recall": 0.9333333333333333,
+      "f1-score": 0.9333333333333333,
+      "support": 15.0
     },
     "otros": {
-      "precision": 0.8,
-      "recall": 1.0,
-      "f1-score": 0.8888888888888888,
-      "support": 12.0
+      "precision": 0.875,
+      "recall": 0.9333333333333333,
+      "f1-score": 0.9032258064516129,
+      "support": 15.0
     },
     "procesos": {
-      "precision": 0.6428571428571429,
-      "recall": 0.75,
-      "f1-score": 0.6923076923076923,
-      "support": 12.0
+      "precision": 0.8666666666666667,
+      "recall": 0.9285714285714286,
+      "f1-score": 0.896551724137931,
+      "support": 14.0
     },
-    "accuracy": 0.7638888888888888,
+    "accuracy": 0.9195402298850575,
     "macro avg": {
-      "precision": 0.7794719169719171,
-      "recall": 0.763888888888889,
-      "f1-score": 0.7628256928256928,
-      "support": 72.0
+      "precision": 0.9250000000000002,
+      "recall": 0.9206349206349208,
+      "f1-score": 0.9197160081846771,
+      "support": 87.0
     },
     "weighted avg": {
-      "precision": 0.779471916971917,
-      "recall": 0.7638888888888888,
-      "f1-score": 0.7628256928256927,
-      "support": 72.0
+      "precision": 0.9253831417624521,
+      "recall": 0.9195402298850575,
+      "f1-score": 0.9193286519101921,
+      "support": 87.0
     }
   },
   "umbral": {
     "candidatos": [
       {
         "umbral": 0.3,
-        "cobertura": 0.9333333333333333,
-        "acierto_entre_respondidas": 0.8928571428571429,
-        "aceptacion_fuera_de_tema": 0.043478260869565216
+        "cobertura": 0.9138888888888889,
+        "acierto_entre_respondidas": 0.9361702127659575,
+        "aceptacion_fuera_de_tema": 0.14814814814814814
       },
       {
         "umbral": 0.35,
-        "cobertura": 0.8866666666666667,
-        "acierto_entre_respondidas": 0.9210526315789473,
-        "aceptacion_fuera_de_tema": 0.0
+        "cobertura": 0.8805555555555555,
+        "acierto_entre_respondidas": 0.9463722397476341,
+        "aceptacion_fuera_de_tema": 0.07407407407407407
       },
       {
         "umbral": 0.4,
-        "cobertura": 0.8566666666666667,
-        "acierto_entre_respondidas": 0.9260700389105059,
-        "aceptacion_fuera_de_tema": 0.0
+        "cobertura": 0.8583333333333333,
+        "acierto_entre_respondidas": 0.9449838187702265,
+        "aceptacion_fuera_de_tema": 0.07407407407407407
       },
       {
         "umbral": 0.45,
-        "cobertura": 0.7966666666666666,
-        "acierto_entre_respondidas": 0.9372384937238494,
-        "aceptacion_fuera_de_tema": 0.0
+        "cobertura": 0.825,
+        "acierto_entre_respondidas": 0.9528619528619529,
+        "aceptacion_fuera_de_tema": 0.07407407407407407
       },
       {
         "umbral": 0.5,
-        "cobertura": 0.7533333333333333,
-        "acierto_entre_respondidas": 0.9469026548672567,
-        "aceptacion_fuera_de_tema": 0.0
+        "cobertura": 0.7722222222222223,
+        "acierto_entre_respondidas": 0.9676258992805755,
+        "aceptacion_fuera_de_tema": 0.037037037037037035
       },
       {
         "umbral": 0.55,
-        "cobertura": 0.6933333333333334,
-        "acierto_entre_respondidas": 0.9615384615384616,
+        "cobertura": 0.7388888888888889,
+        "acierto_entre_respondidas": 0.9699248120300752,
         "aceptacion_fuera_de_tema": 0.0
       },
       {
         "umbral": 0.6,
-        "cobertura": 0.6466666666666666,
-        "acierto_entre_respondidas": 0.9742268041237113,
+        "cobertura": 0.6916666666666667,
+        "acierto_entre_respondidas": 0.9799196787148594,
         "aceptacion_fuera_de_tema": 0.0
       },
       {
         "umbral": 0.65,
-        "cobertura": 0.5966666666666667,
-        "acierto_entre_respondidas": 0.9720670391061452,
+        "cobertura": 0.6555555555555556,
+        "acierto_entre_respondidas": 0.9788135593220338,
         "aceptacion_fuera_de_tema": 0.0
       },
       {
         "umbral": 0.7,
-        "cobertura": 0.5533333333333333,
-        "acierto_entre_respondidas": 0.9698795180722891,
+        "cobertura": 0.6027777777777777,
+        "acierto_entre_respondidas": 0.9769585253456221,
         "aceptacion_fuera_de_tema": 0.0
       }
     ],
     "recomendado": 0.35,
     "criterio": "Menor umbral con cobertura >= 85%, acierto entre respuestas >= 90% y aceptación de fuera de tema <= 10%.",
-    "sondas_fuera_de_tema": 23
+    "sondas_fuera_de_tema": 27
   },
   "modelo": "models\\modelo_nlp.joblib",
   "nota": "Métricas de holdout y validación cruzada sobre el dataset propio; no son validación externa ni miden aprendizaje de estudiantes."

@@ -5,6 +5,7 @@ from __future__ import annotations
 import streamlit as st
 
 from src.modules.catalog import listar_modulos
+from src.preprocess import normalizar_texto
 from src.services.tutor import PreguntaInvalidaError, ServicioTutor
 
 
@@ -171,6 +172,17 @@ def mostrar_tutor() -> None:
     if not pregunta.strip():
         st.warning("Escribe una pregunta para continuar.")
         return
+
+    with st.expander("Cómo prepara el modelo tu pregunta"):
+        st.write(
+            "Antes de clasificar, el tutor normaliza el texto: quita tildes, "
+            "pasa a minúsculas, elimina signos y deja un solo espacio entre palabras. "
+            "No borra palabras como «qué es», porque también aportan contexto."
+        )
+        st.markdown("**Pregunta original**")
+        st.write(pregunta.strip())
+        st.markdown("**Texto que ve el clasificador**")
+        st.code(normalizar_texto(pregunta), language=None)
 
     try:
         respuesta = obtener_tutor().responder(pregunta)

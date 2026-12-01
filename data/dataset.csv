@@ -30,7 +30,7 @@ pregunta,intencion
 ¿Qué es el proceso init o systemd?,procesos
 ¿Qué pasa si un proceso intenta acceder a memoria que no le pertenece?,procesos
 ¿Qué es el espacio de direcciones de un proceso?,procesos
-¿Qué contiene la pila de un proceso?,procesos
+¿Qué contiene la pila de un proceso?,memoria
 ¿Para qué sirve el contador de programa de un proceso?,procesos
 ¿Qué son los registros del procesador durante la ejecución de un proceso?,procesos
 ¿Por qué mi programa se queda esperando aunque la computadora no esté lenta?,procesos
@@ -299,3 +299,63 @@ pregunta,intencion
 ¿Qué es el directorio actual?,archivos
 ¿Qué es la estructura jerárquica de carpetas?,archivos
 ¿Qué pasa si borro una carpeta importante?,archivos
+¿La multitarea permite que varios procesos avancen aunque haya una sola CPU?,procesos
+¿Un proceso que espera un dato sigue siendo un proceso aunque no use la CPU?,procesos
+¿Dos procesos separados tienen cada uno su propio identificador PID?,procesos
+¿El planificador elige qué proceso usa la CPU en cada momento?,procesos
+¿Qué estado tiene un proceso mientras espera si la computadora no está lenta?,procesos
+¿Crear un proceso con fork es distinto de abrir un archivo?,procesos
+¿El bloque de control de proceso guarda el estado del proceso y no el contenido de un archivo?,procesos
+¿Un proceso hijo nace cuando un proceso existente lo crea?,procesos
+¿La concurrencia significa que varios procesos están en marcha durante el mismo periodo?,procesos
+¿Por qué un proceso en espera no está usando la CPU en ese instante?,procesos
+¿El cambio de contexto guarda el estado de un proceso para continuar después con otro?,procesos
+¿Aislar los procesos evita que uno modifique los datos privados de otro?,procesos
+¿Qué es la multitarea de procesos en un sistema operativo?,procesos
+¿El swapping mueve páginas de la memoria RAM hacia el disco?,memoria
+¿La pila o stack es una zona de la memoria y no un estado del proceso?,memoria
+¿El espacio de direcciones virtuales pertenece a la gestión de memoria?,memoria
+¿Asignar RAM a un programa es una decisión de memoria aunque ese programa sea un proceso?,memoria
+¿Qué es el intercambio de páginas cuando la memoria RAM se llena?,memoria
+¿La tabla de páginas traduce direcciones virtuales a direcciones físicas de la memoria?,memoria
+¿El heap es la zona de memoria donde se reservan datos de forma dinámica?,memoria
+¿Una fuga de memoria ocurre cuando el programa no libera la RAM que pidió?,memoria
+¿La paginación divide la memoria en bloques del mismo tamaño llamados páginas?,memoria
+¿Liberar la memoria de un programa terminado devuelve esa RAM al sistema?,memoria
+¿El fallo de página ocurre cuando la dirección pedida no está cargada en la RAM?,memoria
+¿Qué hace el kernel cuando atiende una llamada al sistema?,kernel
+¿Una interrupción avisa al kernel de que ocurrió un evento?,kernel
+¿La interrupción de software también la atiende el kernel?,kernel
+¿Pedir leer un archivo mediante una llamada al sistema es trabajo del kernel?,kernel
+¿La protección de memoria la impone el kernel para impedir un acceso indebido?,kernel
+¿El kernel pasa a modo privilegiado cuando recibe una llamada al sistema?,kernel
+¿El manejador de interrupciones forma parte del kernel?,kernel
+¿Quién ejecuta la llamada al sistema cuando la petición menciona un archivo?,kernel
+¿El kernel es el intermediario cuando un programa necesita el hardware?,kernel
+¿Una llamada al sistema no es el nombre de un archivo?,kernel
+¿El espacio del kernel está reservado al núcleo y no a los programas de usuario?,kernel
+¿Por qué el kernel revisa una petición antes de usar el dispositivo?,kernel
+¿Qué cambia entre el comando ls y el comando ls -l?,comandos
+¿Por qué el comando sudo solicita la contraseña del usuario en la terminal?,comandos
+¿ls -l es una forma del comando ls que muestra más detalles?,comandos
+¿La contraseña de sudo se escribe en la terminal antes de ejecutar el comando?,comandos
+¿Cómo consulto el manual de un comando dentro de la terminal?,comandos
+¿El comando cd se escribe en la línea de comandos para cambiar de directorio?,comandos
+¿Cómo detengo un programa desde la terminal con el comando kill?,comandos
+¿El comando man muestra en la terminal la ayuda de otro comando?,comandos
+¿Qué significa la opción -l cuando acompaña al comando ls?,comandos
+¿sudo es un comando de la terminal para ejecutar otra instrucción con privilegios?,comandos
+¿El comando mkdir se escribe en la terminal para crear un directorio?,comandos
+¿Una tubería conecta la salida de un comando con la entrada de otro comando?,comandos
+¿Qué datos de un archivo guarda el inodo en el disco?,archivos
+¿Qué ocurre con los documentos si borro una carpeta importante?,archivos
+¿La papelera de reciclaje guarda archivos eliminados para poder recuperarlos?,archivos
+¿Un inodo describe un archivo guardado y no el estado de un proceso?,archivos
+¿Borrar una carpeta quita esa rama del árbol de directorios?,archivos
+¿La papelera de reciclaje organiza archivos borrados y no se refiere a la basura doméstica?,archivos
+¿Una ruta absoluta señala el lugar de un archivo desde el directorio raíz?,archivos
+¿El directorio home guarda los archivos personales de un usuario?,archivos
+¿Un enlace simbólico apunta hacia otro archivo o hacia un directorio?,archivos
+¿Los permisos de un archivo indican quién puede leerlo o modificarlo?,archivos
+¿ext4 es un sistema de archivos usado para organizar datos en disco?,archivos
+¿Un archivo eliminado puede quedar en la papelera antes de desaparecer del disco?,archivos

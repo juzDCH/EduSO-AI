@@ -22,8 +22,8 @@ class PruebasDataset(unittest.TestCase):
         self.assertGreaterEqual(len(self.datos), 300)
         conteo = self.datos["intencion"].value_counts()
         self.assertEqual(set(conteo.index), {"procesos", "memoria", "kernel", "comandos", "archivos", "otros"})
-        for intencion in ("procesos", "memoria", "kernel", "comandos", "archivos"):
-            self.assertEqual(int(conteo[intencion]), 60)
+        for intencion in ("procesos", "memoria", "kernel", "comandos", "archivos", "otros"):
+            self.assertEqual(int(conteo[intencion]), 72, intencion)
 
     def test_sin_duplicados_ni_vacios(self) -> None:
         self.assertEqual(int(self.datos["pregunta"].duplicated().sum()), 0)
@@ -38,7 +38,7 @@ class PruebasDataset(unittest.TestCase):
     def test_archivos_de_apoyo_existen(self) -> None:
         self.assertTrue(Path(NEGATIVOS_PATH).exists())
         self.assertTrue(Path(SONDAS_PATH).exists())
-        self.assertEqual(len(cargar_sondas()), 23)
+        self.assertEqual(len(cargar_sondas()), 27)
 
     def test_sondas_no_estan_en_entrenamiento(self) -> None:
         preguntas_entrenamiento = set(self.datos["pregunta"].str.casefold())
