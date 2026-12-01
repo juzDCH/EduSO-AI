@@ -3,9 +3,11 @@
 **Rama:** `feature/edwin-integracion`
 **Puntaje de rúbrica que ayuda a ganar:** Enfoque didáctico (20), Integración de unidades (20), Interfaz (parte de 15), Calidad de repositorio (5). La exposición (10) se prepara al final.
 
-## Estado actual (27/11/2026)
+## Estado actual (01/12/2026)
 
-El tutor, los simuladores de procesos y memoria, la terminal, los retos y la interfaz están en la aplicación. Hay 38 pruebas automáticas y la app arranca con `streamlit run app.py`. Falta verificar la instalación limpia, documentar la demo, confirmar U1–U5 y coordinar la validación.
+Los cinco módulos están en la aplicación. En este equipo, con Python 3.14.7, las 38 pruebas pasan y `python -m src.cli "¿Qué es un proceso?"` responde. Ya están `docs/INSTALACION.md`, `docs/DEMOSTRACION.md` y `docs/VALIDACION.md`.
+
+Falta repetir la instalación en un entorno vacío con Python 3.11 o 3.12, confirmar U1–U5 con el programa oficial, hacer la sesión autorizada con un estudiante y presentar la exposición.
 
 ## Qué tienes que hacer
 

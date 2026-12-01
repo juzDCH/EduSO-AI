@@ -1,6 +1,6 @@
 # Estado actual de EduSO AI
 
-**Actualizado:** 01/12/2026 · Los cinco módulos están en la aplicación. Falta la verificación de instalación, la demo, la confirmación de U1–U5, la validación con un estudiante y la exposición (Edwin).
+**Actualizado:** 01/12/2026 · Los cinco módulos están en la aplicación. Quedan el programa oficial U1–U5, una sesión autorizada con un estudiante y la exposición en vivo.
 
 ## Por integrante
 
@@ -10,7 +10,7 @@
 | **Antonio** | App Streamlit con Inicio, cinco temas, exploración, tutor, procesos, memoria, terminal y retos. Cada pantalla usa el módulo del catálogo. | — | **Integrada** |
 | **Marco** | Simulador de procesos con transiciones e historial; RAM ficticia de 100 MB; pruebas; catálogo en `listo=True`. | — | **Listo** |
 | **Nicol** | Terminal ficticia (`pwd`, `ls`, `cd`, `mkdir`, `touch`, `clear`) y retos con puntaje; pruebas; catálogo en `listo=True`; pantallas conectadas. | — | **Listo** |
-| **Edwin** | Plan de integración, documentación técnica base (`docs/ARQUITECTURA.md`, `docs/RUBRICA.md`) y comandos de ejecución. | Verificar instalación limpia; `INSTALACION.md`, `DEMOSTRACION.md`, `VALIDACION.md`; confirmar U1–U5; coordinar PR y validación con estudiante. | **Pendiente** |
+| **Edwin** | Guías `docs/INSTALACION.md`, `docs/DEMOSTRACION.md` y `docs/VALIDACION.md`. En este equipo: Python 3.14.7, 38 pruebas correctas y el tutor responde por consola. | Repetir la instalación en un entorno vacío con Python 3.11 o 3.12; confirmar U1–U5 con el programa oficial; realizar la sesión con un estudiante; hacer la exposición. | **Entrega documentada** |
 
 ## Métricas y evidencias
 
@@ -25,7 +25,7 @@
 
 - **Entrenamiento:** ejecutado con `python -m src.train`; modelo y artefactos regenerados.
 - **Pruebas automáticas:** 38 pruebas en `tests/`; todas correctas.
-- **App Streamlit:** AppTest sin excepciones; recorrido manual de tema y tutor.
+- **App Streamlit:** recorrido de inicio, tema, tutor, procesos, memoria, terminal y retos. El guion está en `docs/DEMOSTRACION.md`.
 - **Integración de los cinco módulos:** tutor, procesos, memoria, terminal y retos están en la interfaz.
 - **Unidades U1–U5:** pendientes de confirmar con el programa oficial; mapeo tentativo en `docs/UNIDADES.md`.
 - **Validación con estudiante:** pendiente; no hay resultados ni testimonios.
@@ -36,10 +36,10 @@ La revisión criterio por criterio está en [`docs/RUBRICA.md`](docs/RUBRICA.md)
 
 ## Siguiente orden recomendado
 
-1. **Edwin** verifica instalación, documenta demo/validación, confirma unidades y coordina la revisión final.
+1. **Edwin** consigue el programa oficial U1–U5, hace la sesión autorizada con un estudiante y presenta con `docs/DEMOSTRACION.md`.
 2. **Dante** amplía el dataset cuando haya preguntas reales de estudiantes y mantiene la ficha del modelo. El mapeo U1–U5 sigue tentativo.
 
 ## Reparto del avance
 
-- **Hecho:** IA/tutor, frontend, procesos, memoria, terminal, retos, documentación técnica, pruebas y repositorio.
-- **Pendiente:** verificación de instalación limpia, confirmación de U1–U5, validación con estudiante y exposición.
+- **Hecho:** IA/tutor, frontend, procesos, memoria, terminal, retos, pruebas, guion de demo y protocolo de validación.
+- **Pendiente:** instalación en un entorno vacío, confirmación de U1–U5, sesión con un estudiante y exposición.

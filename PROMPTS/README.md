@@ -10,9 +10,9 @@ Lee este archivo después de clonar el repositorio. Aquí está qué ya existe, 
 | **Antonio** | Frontend Streamlit | Inicio, cinco temas, exploración, tutor, procesos, memoria, terminal y retos. | — | **Integrada** |
 | **Marco** | Procesos y memoria RAM | Transiciones con historial, RAM ficticia de 100 MB, pruebas y `listo=True`. | — | **Listo** |
 | **Nicol** | Terminal y retos | Terminal ficticia, retos, puntaje, pruebas y pantallas conectadas. | — | **Listo** |
-| **Edwin** | Integración y entrega | Documentación técnica base y comandos. | Instalación limpia, demo, validación, U1–U5, revisión de PR. | **Pendiente** |
+| **Edwin** | Integración y entrega | Instalación comprobada en este equipo, guion de demo y protocolo de validación. | Entorno vacío, programa U1–U5, sesión con estudiante y exposición. | **En curso** |
 
-**Avance:** Dante, Antonio, Marco y Nicol tienen su parte en la aplicación. La columna “Falta” es la de Edwin: instalación, demo, U1–U5, validación y exposición.
+**Avance:** Dante, Antonio, Marco y Nicol tienen su parte en la aplicación. A Edwin le faltan el entorno vacío, el programa oficial U1–U5, la sesión con un estudiante y la exposición.
 
 ## Entrada por integrante
 

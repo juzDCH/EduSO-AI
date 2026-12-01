@@ -56,13 +56,13 @@ La [guía de Nicol](equipo/nicol/README.md#integración-en-streamlit) documenta 
 
 **Base entregada:** estructura común, contratos de operación, estado de módulos y comandos de instalación/ejecución documentados.
 
-**Pendiente:** verificar la instalación desde un entorno limpio; integrar y recorrer los cinco módulos cuando estén listos; revisar errores de integración y consistencia de documentación; preparar una guía de demostración de cinco minutos; coordinar una validación real con un estudiante y registrar resultados solo con autorización.
+**Pendiente:** repetir la instalación en un entorno vacío con Python 3.11 o 3.12; confirmar U1–U5 con el programa oficial; realizar la sesión autorizada con un estudiante y registrar solo lo observado; presentar la exposición con `docs/DEMOSTRACION.md`.
 
 **Requisito académico:** pedir al equipo o docente el programa oficial U1–U5, mapear cada módulo a la unidad correcta y documentar la fuente. No adivinar ni afirmar correspondencias no confirmadas.
 
 **Criterio de terminado:** README permite preparar y ejecutar el proyecto siguiendo pasos reproducibles; la guía de demo refleja la app real; incidencias y resultados de validación tienen evidencia; no se inventan métricas, pruebas, testimonios ni cobertura curricular.
 
-**Documentos ya disponibles:** `docs/RUBRICA.md` (revisión de la rúbrica), `docs/MODELO.md` (ficha del modelo), `docs/ARQUITECTURA.md` (diagrama y contratos) y `docs/UNIDADES.md` (mapeo tentativo U1–U5). Faltan `INSTALACION.md`, `DEMOSTRACION.md` y `VALIDACION.md`.
+**Documentos ya disponibles:** `docs/RUBRICA.md`, `docs/MODELO.md`, `docs/ARQUITECTURA.md`, `docs/UNIDADES.md` (mapeo tentativo), `docs/INSTALACION.md`, `docs/DEMOSTRACION.md` y `docs/VALIDACION.md`. La tabla de `VALIDACION.md` sigue vacía.
 
 ## Criterios de la rúbrica y responsables
 
