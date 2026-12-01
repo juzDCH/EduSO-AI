@@ -11,7 +11,7 @@ Tutor educativo de Sistemas Operativos para estudiantes de primer semestre. Resp
 | Tutor IA: dataset, modelo, servicio y contenido | Dante | **Listo** (con mejoras opcionales) |
 | Frontend Streamlit: inicio, temas y tutor | Antonio | **Base lista**; falta integrar módulos y pulir diseño |
 | Simulador de procesos y memoria | Marco | **Pendiente** — ver `equipo/marco/README.md` |
-| Terminal educativa y retos | Nicol | **Pendiente** — ver `equipo/nicol/README.md` |
+| Terminal educativa y retos | Nicol | **Backend listo**; falta conectar las páginas de Streamlit. [Guía de integración](equipo/nicol/README.md#integración-en-streamlit) |
 | Integración, documentación, validación y demo | Edwin | **Pendiente** — ver `equipo/edwin/README.md` |
 
 La revisión criterio por criterio de la rúbrica está en [`docs/RUBRICA.md`](docs/RUBRICA.md). La ficha del modelo está en [`docs/MODELO.md`](docs/MODELO.md).
@@ -21,9 +21,10 @@ La revisión criterio por criterio de la rúbrica está en [`docs/RUBRICA.md`](d
 - **Tutor:** clasifica la intención con TF-IDF (palabras + caracteres) y Regresión Logística; entrega explicación, analogía, ejemplo y pregunta de comprobación desde una base editable.
 - **Rechazo de temas ajenos:** una sexta clase `otros` y un umbral de confianza evitan responder preguntas que no son de Sistemas Operativos.
 - **Frontend:** `app.py` permite elegir entre cinco temas, explorar una explicación y pasar una pregunta de ejemplo al tutor.
-- **Módulos pendientes visibles:** procesos, memoria, terminal y retos aparecen como “En desarrollo” con responsable y descripción.
+- **Terminal y retos:** el backend incluye seis comandos simulados y diez preguntas de opción múltiple. El catálogo muestra ambos módulos como disponibles.
+- **Módulos pendientes visibles:** procesos y memoria aparecen como “En desarrollo” con responsable y descripción.
 - **Consola:** se puede probar el servicio sin abrir la interfaz.
-- **Pruebas:** 17 pruebas automáticas de datos, preprocesamiento, servicio y entrenamiento.
+- **Pruebas:** 25 pruebas automáticas de datos, preprocesamiento, servicio, entrenamiento, terminal y retos.
 
 El modelo **clasifica**; no genera texto. El contenido educativo se sirve desde `src/knowledge_base.py` y se puede revisar sin reentrenar.
 
@@ -67,7 +68,7 @@ EduSO-AI/
 │   ├── train.py
 │   ├── services/tutor.py
 │   └── modules/                # módulos de Marco y Nicol + contratos
-├── tests/                      # 17 pruebas automáticas
+├── tests/                      # pruebas automáticas
 ├── docs/                       # rúbrica, modelo, arquitectura y unidades
 ├── equipo/                     # README y prompt de cada integrante
 ├── PROMPTS/README.md           # entrada rápida para el equipo
