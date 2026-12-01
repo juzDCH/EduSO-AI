@@ -10,6 +10,24 @@
 - Procesos: `crear(nombre)`, `transicionar(proceso_id, destino)`, `consultar()`.
 - Memoria: `asignar(proceso_id, megabytes)`, `liberar(bloque_id)`, `consultar()`. La capacidad es `CAPACIDAD_MB` (100).
 
+## Escenario de demostración
+
+Procesos, con un simulador nuevo:
+
+1. `crear("navegador")` lo deja en Nuevo.
+2. Nuevo → Listo → Ejecutando.
+3. Ejecutando → Esperando: espera un recurso, por ejemplo el disco.
+4. Esperando → Listo → Ejecutando → Terminado.
+5. Terminado → Listo se rechaza y el estado no cambia.
+6. Otro proceso puede estar en Ejecutando y volver a Listo cuando se le acaba el turno de CPU.
+
+Memoria, con un laboratorio nuevo:
+
+1. Asignar 40 MB al proceso 1 y 25 MB al proceso 2. Quedan 35 MB libres.
+2. Pedir 70 MB: se rechaza y los bloques siguen igual.
+3. Liberar el bloque de 40 MB. El de 25 MB permanece.
+4. Asignar 70 MB: ahora sí cabe.
+
 ## Qué tienes que hacer
 
 1. **Procesos** (`src/modules/processes.py`)
