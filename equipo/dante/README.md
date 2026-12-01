@@ -7,21 +7,20 @@
 
 Esta parte ya está integrada en `main`:
 
-- Dataset propio de **300 preguntas** educativas (60 por tema) + **60 ejemplos de rechazo** + **23 sondas** para el umbral.
-- Preprocesamiento reproducible (tildes, mayúsculas, puntuación, espacios).
+- Dataset propio de **360 preguntas** educativas (72 por tema) + **72 ejemplos de rechazo** + **27 sondas** para el umbral.
+- Preprocesamiento reproducible (tildes, mayúsculas, puntuación, espacios), visible en el tutor y en `reports/muestra_preprocesamiento.csv`.
 - Modelo TF-IDF (palabras + caracteres) + Regresión Logística, comparado contra la variante de solo palabras.
-- Validación cruzada 5 pliegues: **F1 macro 0.858 ± 0.039**. Holdout: accuracy **0.764**, F1 **0.763**.
-- Umbral **0.35** elegido con cobertura 88.7 %, acierto 92.1 % y 0 % de aceptación de sondas fuera de tema.
+- Validación cruzada 5 pliegues: **F1 macro 0.881 ± 0.014**. Holdout: accuracy **0.920**, F1 **0.920**.
+- Umbral **0.35** elegido con cobertura 88.1 %, acierto 94.6 % y 7.4 % de aceptación de sondas fuera de tema.
+- Ejemplos añadidos para separar kernel/archivos, memoria/procesos y comandos/archivos. La pila de un proceso quedó etiquetada como memoria.
 - Servicio del tutor con validación de entrada y respuesta de rechazo para temas ajenos.
-- 17 pruebas automáticas y ficha del modelo en `docs/MODELO.md`.
+- 25 pruebas automáticas del repositorio y ficha del modelo en `docs/MODELO.md`.
 
 ## Qué queda por mejorar (no bloquea la entrega)
 
-1. Confirmar con el equipo el mapeo U1–U5 (`docs/UNIDADES.md`) y ajustar los nombres de los temas si el programa oficial usa otros.
+1. Confirmar con el equipo el mapeo U1–U5 (`docs/UNIDADES.md`) y ajustar los nombres de los temas si el programa oficial usa otros. El programa no está en el repositorio: el mapeo sigue tentativo.
 2. Reemplazar o ampliar ejemplos cuando haya preguntas reales de estudiantes; volver a entrenar y comparar métricas.
-3. Revisar las confusiones de `reports/errores_holdout.csv` y añadir ejemplos que las separen (kernel/archivos, memoria/procesos).
-4. Mostrar el preprocesamiento en la demo (`reports/muestra_preprocesamiento.csv`).
-5. Mantener `docs/MODELO.md` actualizado si cambian datos, modelo o umbral.
+3. Mantener `docs/MODELO.md` actualizado si cambian datos, modelo o umbral.
 
 ## Comandos
 

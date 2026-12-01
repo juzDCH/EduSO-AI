@@ -30,7 +30,9 @@ BASE_CONOCIMIENTO: dict[str, ContenidoEducativo] = {
             "Un proceso es una instancia de un programa que está ejecutándose. "
             "El sistema operativo registra su estado y los recursos que necesita, "
             "como memoria y tiempo de CPU. Puede estar nuevo, listo, ejecutándose, "
-            "esperando una operación o terminado."
+            "esperando una operación o terminado. La multitarea alterna esos procesos. "
+            "Si la pregunta es por el estado, el identificador o quién usa la CPU, "
+            "sigue siendo de procesos aunque se mencione la memoria o un archivo."
         ),
         analogia=(
             "El programa es una receta guardada; el proceso es alguien preparando "
@@ -51,7 +53,9 @@ BASE_CONOCIMIENTO: dict[str, ContenidoEducativo] = {
         explicacion=(
             "La memoria RAM guarda temporalmente instrucciones y datos que los "
             "procesos usan mientras trabajan. El sistema operativo asigna y libera "
-            "espacio. La RAM es volátil: su contenido se pierde al apagar el equipo."
+            "espacio. La RAM es volátil: su contenido se pierde al apagar el equipo. "
+            "La pila, el espacio de direcciones y el swapping pertenecen a la memoria, "
+            "aunque el programa que los usa sea un proceso."
         ),
         analogia=(
             "Piensa en la RAM como una mesa de trabajo: los documentos que usas "
@@ -72,7 +76,9 @@ BASE_CONOCIMIENTO: dict[str, ContenidoEducativo] = {
         explicacion=(
             "El kernel es la parte central del sistema operativo. Coordina el uso "
             "de CPU, memoria y dispositivos, y ofrece servicios a los programas "
-            "mediante mecanismos controlados como las llamadas al sistema."
+            "mediante mecanismos controlados como las llamadas al sistema. "
+            "Una llamada al sistema o una interrupción las atiende el kernel, "
+            "incluso cuando la petición sirve para leer un archivo o para proteger la memoria."
         ),
         analogia=(
             "Es como una central de coordinación: recibe solicitudes, comprueba "
@@ -93,7 +99,9 @@ BASE_CONOCIMIENTO: dict[str, ContenidoEducativo] = {
         explicacion=(
             "Un comando es una instrucción que escribes en una interfaz de línea "
             "de comandos. Por ejemplo, pwd muestra la ubicación actual, ls lista "
-            "elementos y cd cambia de directorio."
+            "elementos y cd cambia de directorio. Escribir ls o ls -l, o pedir "
+            "la contraseña de sudo, son usos de la terminal: el comando es la "
+            "instrucción, no el archivo sobre el que actúa."
         ),
         analogia=(
             "La terminal funciona como un intérprete: escribes una instrucción "
@@ -114,7 +122,9 @@ BASE_CONOCIMIENTO: dict[str, ContenidoEducativo] = {
         explicacion=(
             "Un archivo almacena información y un directorio organiza archivos y "
             "otros directorios. En Linux, herramientas como mkdir, touch y cp "
-            "permiten crear directorios, crear archivos vacíos y copiar elementos."
+            "permiten crear directorios, crear archivos vacíos y copiar elementos. "
+            "El inodo, la papelera y las carpetas describen información guardada. "
+            "Borrar una carpeta es una operación sobre archivos, no sobre un proceso."
         ),
         analogia=(
             "Un directorio se parece a una carpeta organizadora; dentro puede "

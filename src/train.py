@@ -350,7 +350,13 @@ def entrenar(
     _top_palabras_por_tema(modelo_final).to_csv(
         reports_dir / "palabras_por_tema.csv", index=False, encoding="utf-8"
     )
-    muestra = datos.head(10).copy()
+    # Dos ejemplos de cada clase, para que la muestra no quede solo en procesos.
+    muestra = (
+        datos.groupby("intencion", group_keys=False)
+        .head(2)
+        .sort_values(["intencion", "pregunta"])
+        .reset_index(drop=True)
+    )
     muestra["texto_limpio"] = muestra["pregunta"].map(normalizar_texto)
     muestra.to_csv(reports_dir / "muestra_preprocesamiento.csv", index=False, encoding="utf-8")
 
