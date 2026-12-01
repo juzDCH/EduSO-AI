@@ -1,6 +1,8 @@
-# Espacio de Antonio: páginas del frontend
+# Páginas del frontend
 
-La aplicación mínima está en `../app.py` y ya consume el servicio de Dante. Antonio puede crear páginas Streamlit en esta carpeta para separar tutor, simuladores, terminal y retos cuando estén implementados.
+La aplicación sigue arrancando en `app.py`. Ahí están Inicio, Explorar temas, Tutor IA y las pantallas de cada módulo.
 
-Mantener la interfaz dependiente de funciones de `src/`; no copiar reglas de clasificación ni simulación en los widgets. El estado de disponibilidad de cada módulo sale de `src/modules/catalog.py`.
+`src/navegacion.py` decide, a partir de `src/modules/catalog.py`, si una pantalla se habilita o se muestra como «En desarrollo». Esa lógica no vive en `pages/`: Streamlit publica cada archivo `.py` de esa carpeta como una página propia.
 
+- Tutor, procesos, memoria, terminal y retos se conectan a `ServicioTutor`, `SimuladorProcesos`, `LaboratorioMemoria`, `TerminalSimulada` y `SesionRetos`.
+- Si el catálogo deja un módulo en `listo=False`, esa pantalla vuelve a mostrarse como «En desarrollo».

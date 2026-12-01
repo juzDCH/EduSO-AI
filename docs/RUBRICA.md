@@ -7,26 +7,27 @@
 
 ## Estado general
 
-**Avance de implementación: ~40%.** Están cerradas la parte de IA/tutor (Dante), la base del frontend (Antonio) y la documentación técnica. El 60% restante corresponde a los simuladores de procesos y memoria (Marco), la terminal y los retos (Nicol), la integración/validación/demo (Edwin) y el pulido de la interfaz. Cada pendiente está repartido en `equipo/<integrante>/README.md` y `equipo/<integrante>/PROMPT.md`.
+**Avance de implementación:** tutor, procesos, memoria, terminal y retos están en la aplicación. Siguen abiertos la validación con un estudiante, la confirmación de U1–U5, la demo y la exposición (Edwin).
 
 | # | Criterio | Pts | Estado | Evidencia en el repositorio | Qué falta y quién |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Enfoque didáctico | 20 | **Parcial — base sólida** | Tutor con explicación, analogía, ejemplo y pregunta de comprobación; cinco temas de primer semestre; contenido revisable en `src/knowledge_base.py`; `docs/MODELO.md`. | Validar con un estudiante real y registrar evidencia (Edwin); demo guiada. |
-| 2 | Integración de unidades | 20 | **Parcial** | El tutor integra conceptualmente procesos, memoria, kernel, comandos y archivos; `docs/UNIDADES.md` deja el mapeo U1–U5 marcado como tentativo. | Simuladores de procesos/memoria (Marco) y terminal/retos (Nicol); confirmar U1–U5 con el programa oficial (Edwin). |
+| 2 | Integración de unidades | 20 | **Parcial** | El tutor cubre procesos, memoria, kernel, comandos y archivos. La app incluye el simulador de procesos, el laboratorio de memoria y la terminal. `docs/UNIDADES.md` deja el mapeo U1–U5 como tentativo. | Confirmar U1–U5 con el programa oficial (Edwin). |
 | 3 | Calidad del modelo | 15 | **Cumple** | TF-IDF + Regresión Logística justificado; validación cruzada 5 pliegues F1 macro **0.881 ± 0.014**; holdout accuracy **0.920**; comparación de modelos, umbral y palabras por tema en `reports/`; `docs/MODELO.md`. | Ampliar datos cuando haya preguntas reales de estudiantes (Dante). |
 | 4 | Preprocesamiento y datos | 10 | **Cumple** | 360 preguntas educativas balanceadas (72 por tema) + 72 ejemplos de rechazo; normalización de tildes, mayúsculas, puntuación y espacios; `reports/muestra_preprocesamiento.csv`; el tutor muestra el texto normalizado; sin duplicados. | La demo guiada de la exposición sigue a cargo de Edwin. |
-| 5 | Interfaz de usuario | 15 (+5 bonus) | **Parcial** | Streamlit funcional con inicio, cinco temas, contenido guiado y tutor en tiempo real; navegación por estado de módulos. | Integrar procesos, memoria, terminal y retos cuando estén listos; diseño adaptable; el bonus web ya se cumple por ser Streamlit (Antonio). |
+| 5 | Interfaz de usuario | 15 (+5 bonus) | **Cumple en lo implementado** | App web en Streamlit (bonus): inicio, cinco temas, exploración, tutor, procesos, memoria, terminal y retos. El catálogo marca los cinco módulos como listos. El tema y el apilado en pantallas estrechas están en `app.py` y `.streamlit/config.toml`. | Recorrido guiado de la exposición (Edwin). |
 | 6 | Exposición (5 min) | 10 | **Fuera de alcance** | — | Guion de demo y reparto de la presentación (Edwin), cuando el equipo lo decida. |
-| 7 | Calidad de código y repositorio | 5 | **Cumple** | README, `requirements.txt`, código comentado, contratos comunes, 25 pruebas automáticas, ramas por integrante y Pull Requests. | Mantener README y estado al día (Edwin). |
-| 8 | Innovación y creatividad | 5 | **Parcial** | Tutor con analogías, pregunta de comprobación y rechazo amable de temas fuera de alcance; clasificador propio. | Gamificación, visualizaciones y retos (Nicol/Marco), una vez integrados los módulos. |
+| 7 | Calidad de código y repositorio | 5 | **Cumple** | README, `requirements.txt`, código comentado, contratos comunes, 38 pruebas automáticas, ramas por integrante y Pull Requests. | Mantener README y estado al día (Edwin). |
+| 8 | Innovación y creatividad | 5 | **Parcial** | Tutor con analogías, pregunta de comprobación y rechazo amable de temas fuera de alcance; simulador de procesos, indicador de memoria y retos con puntaje. | Mostrar esa interacción en la exposición (Edwin). |
 
-## Cómo se llega al 40 %
+## Qué queda del encargo
 
 - **IA y tutor (Dante):** dataset propio, preprocesamiento, modelo evaluado, umbral, pruebas y documentación.
-- **Frontend (Antonio):** aplicación Streamlit navegable con los cinco temas y el tutor.
+- **Frontend (Antonio):** aplicación Streamlit con los cinco temas, el tutor y las pantallas de procesos, memoria, terminal y retos.
+- **Simuladores (Marco y Nicol):** procesos, memoria, terminal y retos, con pruebas y `listo=True`.
 - **Repositorio y documentación:** contratos, catálogo de módulos, ramas, Pull Requests y pruebas.
 
-El 60 % restante no se implementa aquí: queda en los prompts del equipo para que cada integrante lo trabaje en su rama y lo integre a `main` con su propio PR.
+Queda fuera de este cierre la verificación de instalación limpia, la confirmación de U1–U5, la validación con un estudiante y la exposición. Eso sigue en el encargo de Edwin.
 
 ## Verificaciones ejecutadas
 
@@ -39,7 +40,7 @@ streamlit run app.py
 ```
 
 - Entrenamiento (01/12/2026): 432 ejemplos, 345/87, F1 macro CV 0.881, holdout 0.920. Umbral recomendado 0.35.
-- Pruebas: 25 pruebas, todas correctas.
+- Pruebas: 38 pruebas, todas correctas.
 - App: AppTest de Streamlit sin excepciones.
 
 ## Riesgos y límites que no se deben ocultar

@@ -3,9 +3,9 @@
 **Rama:** `feature/nicol-terminal-retos`
 **Puntaje de rúbrica que ayuda a ganar:** Integración de unidades (20), Innovación (5), Interfaz (parte de 15), Calidad de repositorio (5).
 
-## Estado actual (27/11/2026)
+## Estado de los módulos
 
-`src/modules/terminal.py` y `src/modules/quizzes.py` están vacíos. El contrato `ResultadoOperacion` ya existe y el catálogo los muestra como `listo=False`. El tutor y el frontend ya funcionan.
+`src/modules/terminal.py` y `src/modules/quizzes.py` implementan la terminal y los retos. La interfaz ya los usa desde `app.py`.
 
 ## Qué tienes que hacer
 
@@ -24,6 +24,43 @@
 ## Contrato obligatorio
 
 Todas las operaciones devuelven `ResultadoOperacion(ok, mensaje, datos)` de `src/modules/contracts.py`, con `datos` serializable.
+
+## Integración en Streamlit
+
+Guarda una instancia de cada clase en `st.session_state` para conservar el progreso cuando Streamlit vuelva a ejecutar la página. Para reiniciar un módulo, reemplaza su instancia por una nueva.
+
+### Terminal
+
+```python
+from src.modules.terminal import TerminalSimulada
+
+terminal = TerminalSimulada()
+resultado = terminal.ejecutar("mkdir practicas")
+resultado = terminal.ejecutar("cd practicas")
+resultado = terminal.ejecutar("touch notas.txt")
+resultado = terminal.ejecutar("ls")
+```
+
+- `ejecutar(linea)` devuelve `salida`, `explicacion`, `ruta_actual` y `limpiar_pantalla` en `datos`. Si `ok` es falso, muestra `mensaje` como error.
+- Cuando `limpiar_pantalla` sea verdadero, borra el historial visual. La instancia conserva el árbol y el directorio actual.
+- La sesión empieza en `/home/estudiante`. Se admiten rutas absolutas y relativas, `.`, `..` y nombres con espacios entre comillas. Usa `ls [directorio]`, `cd [directorio]`, `mkdir <ruta>` y `touch <ruta>` con una ruta por comando. `pwd` y `clear` se ejecutan solos. `cd` sin argumento vuelve al inicio.
+
+### Retos
+
+```python
+from src.modules.quizzes import SesionRetos
+
+retos = SesionRetos()
+pregunta = retos.siguiente_pregunta().datos["pregunta"]
+resultado = retos.responder(pregunta["id"], 1)
+resumen = retos.resumen().datos
+```
+
+- `siguiente_pregunta()` devuelve `numero`, `total` y una `pregunta` con `id`, `tema`, `enunciado` y `opciones`. Cuando `finalizado` sea verdadero, muestra el resumen devuelto.
+- Al enviar la respuesta, pasa el `id` mostrado y el índice de la opción elegida, empezando en cero. Usa `ok` para detectar errores de entrada y `datos["acierto"]` para evaluar una respuesta válida. Muestra `mensaje`, `explicacion` y, si corresponde, la opción indicada por `opcion_correcta`.
+- Guarda el resultado de la evaluación antes de avanzar visualmente. Cada respuesta válida consume un intento y hace que `siguiente_pregunta()` devuelva la siguiente.
+- `resumen()` devuelve `respondidas`, `total`, `puntaje` (un punto por acierto), `finalizado` y `temas_a_reforzar` (temas con alguna respuesta incorrecta).
+- El banco tiene dos preguntas por tema y está en `BANCO_PREGUNTAS` de `src/modules/quizzes.py`.
 
 ## Verificación antes de subir
 
