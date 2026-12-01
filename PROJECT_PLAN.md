@@ -40,13 +40,15 @@ Este documento deja alcance, archivos, contrato de integración y criterios de t
 
 **Archivos:** `src/modules/terminal.py`, `src/modules/quizzes.py`.
 
-**Terminal — pendiente:** intérprete con directorio y archivos ficticios en memoria; comenzar con `pwd`, `ls`, `cd`, `mkdir`, `touch` y `clear`; devolver salida y explicación del comando. No ejecutar procesos ni comandos del sistema operativo anfitrión.
+**Terminal — implementada:** intérprete con directorios y archivos ficticios en memoria. Admite `pwd`, `ls`, `cd`, `mkdir`, `touch` y `clear`, y devuelve salida y explicación del comando.
 
-**Retos — pendiente:** preguntas etiquetadas por tema; respuesta correcta; explicación ante acierto/error; puntaje y resumen de temas a reforzar. Separar banco de preguntas de la presentación.
+**Retos — implementados:** diez preguntas repartidas entre procesos, memoria, kernel, comandos y archivos, con explicación por respuesta, puntaje y temas a reforzar.
 
 **Criterio de terminado:** entradas/salidas serializables, manejo de comando/pregunta inválidos y contenido revisado contra la materia. Al terminar cada módulo, actualizar `src/modules/catalog.py`.
 
 **Formato de integración:** las operaciones de procesos, memoria, terminal y retos devuelven `ResultadoOperacion` (`ok`, `mensaje`, `datos`) desde `src/modules/contracts.py`.
+
+La [guía de Nicol](equipo/nicol/README.md#integración-en-streamlit) documenta las API para conectar ambos módulos en Streamlit.
 
 ## Edwin — integración, calidad y entrega
 
