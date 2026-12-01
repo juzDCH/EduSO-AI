@@ -9,7 +9,7 @@ Streamlit (app.py)
    │      ├── PredictorIntenciones (src/predictor.py) ── models/modelo_nlp.joblib
    │      └── BASE_CONOCIMIENTO (src/knowledge_base.py)
    ├── catálogo de módulos (src/modules/catalog.py)
-   └── futuros módulos (Marco y Nicol)
+   └── módulos (Marco y Nicol)
           ├── processes.py  ─┐
           ├── memory.py      ├── ResultadoOperacion (contracts.py)
           ├── terminal.py    │
