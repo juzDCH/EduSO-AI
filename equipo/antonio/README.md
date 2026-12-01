@@ -3,21 +3,9 @@
 **Rama:** `feature/antonio-frontend`
 **Puntaje de rúbrica que ayuda a ganar:** Interfaz de usuario (15 + 5 bonus), Integración de unidades (parte de 20).
 
-## Estado actual (27/11/2026)
+## Estado actual
 
-`app.py` funciona: inicio con cinco temas, página “Explorar temas” con explicación/analogía/ejemplo, paso al tutor y estado de módulos. El flujo fue verificado con AppTest. El tutor ya responde y rechaza temas fuera de alcance.
-
-## Qué tienes que hacer
-
-1. **Diseño y legibilidad**: mejorar jerarquía visual, espaciado, colores y adaptación a pantallas; mantener la elección de temas.
-2. **Separar páginas** si aporta claridad (`pages/`): Inicio, Tutor, Procesos, Memoria, Terminal, Retos.
-3. **Integrar los módulos cuando estén listos**:
-   - Procesos y memoria: usar la API de `src/modules/processes.py` y `memory.py` (Marco).
-   - Terminal y retos: usar `src/modules/terminal.py` y `quizzes.py` (Nicol).
-   - Mostrar “En desarrollo” mientras `listo=False`; habilitar solo cuando `catalog.py` diga `True`.
-4. **Manejo de errores**: pregunta vacía, modelo no entrenado, baja confianza y tema fuera de alcance con mensajes claros.
-5. **Bonus +5**: la app es web (Streamlit); documenta cómo se conecta con los materiales del curso (temas, ejemplos, preguntas).
-6. **No dupliques lógica** de Dante, Marco o Nicol dentro de Streamlit.
+`app.py` conserva Inicio, los cinco temas, la exploración y el tutor. Procesos, memoria, terminal y retos usan `SimuladorProcesos`, `LaboratorioMemoria`, `TerminalSimulada` y `SesionRetos`. El catálogo los marca `listo=True`. Si un módulo volviera a `listo=False`, su pantalla mostraría «En desarrollo» sin inventar un resultado. El tema visual está en `.streamlit/config.toml` y las columnas se apilan en pantallas estrechas.
 
 ## Contrato
 

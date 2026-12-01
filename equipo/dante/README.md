@@ -14,7 +14,7 @@ Esta parte ya está integrada en `main`:
 - Umbral **0.35** elegido con cobertura 88.1 %, acierto 94.6 % y 7.4 % de aceptación de sondas fuera de tema.
 - Ejemplos añadidos para separar kernel/archivos, memoria/procesos y comandos/archivos. La pila de un proceso quedó etiquetada como memoria.
 - Servicio del tutor con validación de entrada y respuesta de rechazo para temas ajenos.
-- 25 pruebas automáticas del repositorio y ficha del modelo en `docs/MODELO.md`.
+- 38 pruebas automáticas del repositorio y ficha del modelo en `docs/MODELO.md`.
 
 ## Qué queda por mejorar (no bloquea la entrega)
 

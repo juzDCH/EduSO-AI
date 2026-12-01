@@ -7,19 +7,19 @@ Lee este archivo después de clonar el repositorio. Aquí está qué ya existe, 
 | Integrante | Entrega | Ya existe | Falta | Estado |
 | --- | --- | --- | --- | --- |
 | **Dante** | IA y servicio del tutor | Dataset de 360 preguntas + 72 de rechazo, preprocesamiento visible en el tutor, modelo TF-IDF + Regresión Logística, umbral 0.35, servicio, pruebas y `docs/MODELO.md`. | Confirmar U1–U5 con el programa oficial; ampliar cuando haya preguntas reales de estudiantes. | **Base cerrada** |
-| **Antonio** | Frontend Streamlit | Inicio, cinco temas, exploración, paso al tutor, estados de módulos y AppTest. | Integrar procesos, memoria, terminal y retos; diseño y páginas. | **Base lista** |
-| **Marco** | Procesos y memoria RAM | Contrato `ResultadoOperacion`; catálogo en “En desarrollo”. | Simuladores, pruebas, `listo=True`. | **Pendiente** |
-| **Nicol** | Terminal y retos | Contrato `ResultadoOperacion`; catálogo en “En desarrollo”. | Terminal ficticia, retos, puntaje, pruebas. | **Pendiente** |
+| **Antonio** | Frontend Streamlit | Inicio, cinco temas, exploración, tutor, procesos, memoria, terminal y retos. | — | **Integrada** |
+| **Marco** | Procesos y memoria RAM | Transiciones con historial, RAM ficticia de 100 MB, pruebas y `listo=True`. | — | **Listo** |
+| **Nicol** | Terminal y retos | Terminal ficticia, retos, puntaje, pruebas y pantallas conectadas. | — | **Listo** |
 | **Edwin** | Integración y entrega | Documentación técnica base y comandos. | Instalación limpia, demo, validación, U1–U5, revisión de PR. | **Pendiente** |
 
-**Avance del proyecto: ~40 %.** El 60 % restante es exactamente lo de la columna “Falta”.
+**Avance:** Dante, Antonio, Marco y Nicol tienen su parte en la aplicación. La columna “Falta” es la de Edwin: instalación, demo, U1–U5, validación y exposición.
 
 ## Entrada por integrante
 
 | Integrante | Qué hacer | Guía | Prompt |
 | --- | --- | --- | --- |
 | Dante | Revisar y mejorar datos/modelo | [README](../equipo/dante/README.md) | [PROMPT](../equipo/dante/PROMPT.md) |
-| Antonio | Integrar módulos y pulir UI | [README](../equipo/antonio/README.md) | [PROMPT](../equipo/antonio/PROMPT.md) |
+| Antonio | Mantener la interfaz y conectar simuladores cuando estén listos | [README](../equipo/antonio/README.md) | [PROMPT](../equipo/antonio/PROMPT.md) |
 | Marco | Procesos y memoria | [README](../equipo/marco/README.md) | [PROMPT](../equipo/marco/PROMPT.md) |
 | Nicol | Terminal y retos | [README](../equipo/nicol/README.md) | [PROMPT](../equipo/nicol/PROMPT.md) |
 | Edwin | Integración y validación | [README](../equipo/edwin/README.md) | [PROMPT](../equipo/edwin/PROMPT.md) |

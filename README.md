@@ -2,16 +2,16 @@
 
 Tutor educativo de Sistemas Operativos para estudiantes de primer semestre. Responde preguntas sobre **procesos, memoria, kernel, comandos y archivos** con una explicación sencilla, una analogía, un ejemplo y una pregunta de comprobación.
 
-> **Estado: ~40 % del proyecto.** La parte de IA/tutor, la base del frontend y la documentación técnica están cerradas. El 60 % restante (simuladores, terminal, retos, integración, validación y exposición) está repartido en los prompts de `equipo/`.
+> **Estado:** tutor, procesos, memoria, terminal y retos ya están en la aplicación. Falta la verificación de instalación, la demo, la confirmación de U1–U5, la validación con un estudiante y la exposición (Edwin).
 
 ## Estado por módulo
 
 | Módulo | Responsable | Estado |
 | --- | --- | --- |
 | Tutor IA: dataset, modelo, servicio y contenido | Dante | **Listo** (con mejoras opcionales) |
-| Frontend Streamlit: inicio, temas y tutor | Antonio | **Base lista**; falta integrar módulos y pulir diseño |
-| Simulador de procesos y memoria | Marco | **Pendiente** — ver `equipo/marco/README.md` |
-| Terminal educativa y retos | Nicol | **Backend listo**; falta conectar las páginas de Streamlit. [Guía de integración](equipo/nicol/README.md#integración-en-streamlit) |
+| Frontend Streamlit: inicio, temas, tutor y laboratorios | Antonio | **Integrado** |
+| Simulador de procesos y memoria | Marco | **Listo** e integrado en la interfaz |
+| Terminal educativa y retos | Nicol | **Listo** e integrado en la interfaz |
 | Integración, documentación, validación y demo | Edwin | **Pendiente** — ver `equipo/edwin/README.md` |
 
 La revisión criterio por criterio de la rúbrica está en [`docs/RUBRICA.md`](docs/RUBRICA.md). La ficha del modelo está en [`docs/MODELO.md`](docs/MODELO.md).
@@ -20,11 +20,11 @@ La revisión criterio por criterio de la rúbrica está en [`docs/RUBRICA.md`](d
 
 - **Tutor:** clasifica la intención con TF-IDF (palabras + caracteres) y Regresión Logística; entrega explicación, analogía, ejemplo y pregunta de comprobación desde una base editable.
 - **Rechazo de temas ajenos:** una sexta clase `otros` y un umbral de confianza evitan responder preguntas que no son de Sistemas Operativos.
-- **Frontend:** `app.py` permite elegir entre cinco temas, explorar una explicación y pasar una pregunta de ejemplo al tutor.
-- **Terminal y retos:** el backend incluye seis comandos simulados y diez preguntas de opción múltiple. El catálogo muestra ambos módulos como disponibles.
-- **Módulos pendientes visibles:** procesos y memoria aparecen como “En desarrollo” con responsable y descripción.
+- **Frontend:** `app.py` permite elegir entre cinco temas, explorar una explicación, preguntarle al tutor y abrir procesos, memoria, terminal y retos.
+- **Procesos y memoria:** transiciones con historial y una RAM ficticia de 100 MB. La interfaz solo muestra el resultado que devuelve cada simulador.
+- **Terminal y retos:** seis comandos simulados y diez preguntas de opción múltiple.
 - **Consola:** se puede probar el servicio sin abrir la interfaz.
-- **Pruebas:** 25 pruebas automáticas de datos, preprocesamiento, servicio, entrenamiento, terminal y retos.
+- **Pruebas:** 38 pruebas automáticas de datos, preprocesamiento, servicio, entrenamiento, procesos, memoria, terminal, retos y navegación.
 
 El modelo **clasifica**; no genera texto. El contenido educativo se sirve desde `src/knowledge_base.py` y se puede revisar sin reentrenar.
 
