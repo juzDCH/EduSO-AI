@@ -1,0 +1,7 @@
+---
+description: Los cinco momentos pedagógicos y la recomendación por reglas.
+globs: src/modules/misiones.py,src/modules/otras_misiones.py,src/knowledge_base.py,src/lecciones.py
+alwaysApply: false
+---
+
+Una misión informa, plantea el problema, recompensa una vez, deja manipular el simulador y exige una justificación. Las pistas no revelan la solución. La recomendación es una regla y debe decirlo.

@@ -1,0 +1,7 @@
+---
+description: Límites de la terminal virtual y de los datos de demo.
+globs: src/modules/terminal.py,apps/api/**/*.py,apps/web/**/*.tsx
+alwaysApply: false
+---
+
+La terminal solo ejecuta comandos de su tabla. Prohibido `eval`, `exec`, `subprocess` y el disco real. La sesión de demostración no guarda datos personales. No subas secretos.

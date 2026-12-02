@@ -1,0 +1,6 @@
+---
+description: Cómo seguir el trabajo sin borrar lo que ya funciona.
+alwaysApply: true
+---
+
+Inspecciona el archivo antes de editarlo. Extiende módulos existentes. Quita código solo cuando haga falta para mejorar y ajusta la prueba que lo documentaba. No hagas commit si no te lo piden. Actualiza `ESTADO_PROYECTO.md` cuando cambie lo que de verdad funciona.

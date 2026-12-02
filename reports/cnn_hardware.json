@@ -1,0 +1,96 @@
+{
+  "generado_utc": "2026-12-01T07:50:21.392160+00:00",
+  "arquitectura": "conv 3x3 de 8 filtros + relu + agrupacion + densa + softmax",
+  "optimizador": "adam",
+  "perdida": "entropia_cruzada",
+  "clases": [
+    "cpu",
+    "ram",
+    "almacenamiento",
+    "placa"
+  ],
+  "origen": "fotografias_wikimedia",
+  "fotografias_reales": true,
+  "tamano": 32,
+  "ejemplos_entrenamiento": 36,
+  "ejemplos_prueba": 12,
+  "accuracy_entrenamiento": 1.0,
+  "accuracy": 0.4166666666666667,
+  "prueba": [
+    {
+      "archivo": "cpu/10.jpg",
+      "real": "cpu",
+      "predicha": "cpu"
+    },
+    {
+      "archivo": "cpu/11.jpg",
+      "real": "cpu",
+      "predicha": "cpu"
+    },
+    {
+      "archivo": "cpu/12.jpg",
+      "real": "cpu",
+      "predicha": "placa"
+    },
+    {
+      "archivo": "ram/10.jpg",
+      "real": "ram",
+      "predicha": "almacenamiento"
+    },
+    {
+      "archivo": "ram/11.jpg",
+      "real": "ram",
+      "predicha": "ram"
+    },
+    {
+      "archivo": "ram/12.jpg",
+      "real": "ram",
+      "predicha": "almacenamiento"
+    },
+    {
+      "archivo": "almacenamiento/10.jpg",
+      "real": "almacenamiento",
+      "predicha": "almacenamiento"
+    },
+    {
+      "archivo": "almacenamiento/11.jpg",
+      "real": "almacenamiento",
+      "predicha": "cpu"
+    },
+    {
+      "archivo": "almacenamiento/12.jpg",
+      "real": "almacenamiento",
+      "predicha": "cpu"
+    },
+    {
+      "archivo": "placa/10.jpg",
+      "real": "placa",
+      "predicha": "placa"
+    },
+    {
+      "archivo": "placa/11.jpg",
+      "real": "placa",
+      "predicha": "almacenamiento"
+    },
+    {
+      "archivo": "placa/12.jpg",
+      "real": "placa",
+      "predicha": "almacenamiento"
+    }
+  ],
+  "ejemplos": [
+    "cpu/10.jpg",
+    "cpu/11.jpg",
+    "cpu/12.jpg",
+    "ram/10.jpg",
+    "ram/11.jpg",
+    "ram/12.jpg",
+    "almacenamiento/10.jpg",
+    "almacenamiento/11.jpg",
+    "almacenamiento/12.jpg",
+    "placa/10.jpg",
+    "placa/11.jpg",
+    "placa/12.jpg"
+  ],
+  "nota": "Entrenada con fotografías de Wikimedia Commons. Licencias en data/hardware/manifiesto.csv. El conjunto es pequeño y varias fotos muestran el mismo objeto, así que esta exactitud no describe hardware arbitrario. La salida softmax no está calibrada."
+}

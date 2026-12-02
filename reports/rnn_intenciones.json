@@ -1,0 +1,23 @@
+{
+  "generado_utc": "2026-12-01T07:36:10.281567+00:00",
+  "arquitectura": "entrada de caracter + recurrente(24) + tanh + softmax",
+  "retropropagacion": "bptt",
+  "optimizador": "adam",
+  "perdida": "entropia_cruzada",
+  "semilla": 42,
+  "epocas": 20,
+  "ejemplos_entrenamiento": 345,
+  "ejemplos_prueba": 87,
+  "accuracy": 0.22988505747126436,
+  "f1_macro": 0.22004751362910754,
+  "clases": [
+    "archivos",
+    "comandos",
+    "kernel",
+    "memoria",
+    "otros",
+    "procesos"
+  ],
+  "modela_comportamiento_del_estudiante": false,
+  "nota": "La red lee la secuencia de caracteres de las preguntas del corpus. No modela comandos ni la conducta de un estudiante."
+}

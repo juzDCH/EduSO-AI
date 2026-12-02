@@ -33,16 +33,18 @@ No se eliminan palabras vacías porque frases cortas como “qué es” aportan 
 
 ## 4. Modelo
 
-- **Vectorización:** TF-IDF de palabras (unigramas y bigramas, `sublinear_tf`) + TF-IDF de fragmentos de caracteres (`char_wb`, 3 a 5), con peso 1.0 y 0.7 respectivamente.
-- **Clasificador:** Regresión Logística multinomial, `class_weight="balanced"`, `C=4`, semilla 42.
-- **Justificación:** con pocos ejemplos, TF-IDF + Regresión Logística es rápido, reproducible, entrega probabilidades y permite inspeccionar los pesos por tema. La bolsa de palabras captura términos técnicos y los n-gramas de caracteres toleran variaciones de escritura (por ejemplo, tildes o errores leves). Se comparó contra la variante solo de palabras:
+- **Vectorización:** TF-IDF de palabras (unigramas y bigramas, `sublinear_tf`) + TF-IDF de fragmentos de caracteres (`char_wb`, 3 a 5), con peso 1.0 y 0.7.
+- **Clasificador elegido:** SVM lineal (`LinearSVC`, `C=1`, `class_weight="balanced"`) con puntuaciones sigmoidales (`CalibratedClassifierCV`, 3 pliegues) para poder aplicar el umbral. Semilla 42.
+- **Justificación:** el script compara cuatro candidatos con el mismo protocolo y se queda con el mayor F1 macro de la validación cruzada. Entrenado el 01/12/2026:
 
 | Modelo | F1 macro (CV 5) | Desviación | Accuracy (CV 5) |
 | --- | --- | --- | --- |
-| TF-IDF palabras + caracteres + LR | **0.881** | 0.014 | 0.880 |
+| TF-IDF palabras + caracteres + SVM | **0.886** | 0.023 | 0.884 |
+| TF-IDF palabras + caracteres + LR | 0.881 | 0.014 | 0.880 |
+| TF-IDF palabras + caracteres + Naive Bayes | 0.860 | 0.024 | 0.859 |
 | TF-IDF palabras + LR | 0.851 | 0.016 | 0.850 |
 
-Resultados reproducibles en `reports/comparacion_modelos.csv`.
+La diferencia entre SVM y regresión logística (0.005) es menor que la desviación de ambos. El criterio automático no desempata por estabilidad: elige el promedio más alto. Resultados en `reports/comparacion_modelos.csv`.
 
 ## 5. Evaluación
 
@@ -50,10 +52,10 @@ Protocolo: división estratificada 80/20 con semilla 42 para el holdout, y valid
 
 | Métrica | Holdout (87 ejemplos) | Validación cruzada (5 pliegues) |
 | --- | --- | --- |
-| Accuracy | 0.920 | 0.880 |
-| Precision macro | 0.925 | — |
-| Recall macro | 0.921 | — |
-| F1 macro | 0.920 | **0.881 ± 0.014** |
+| Accuracy | 0.943 | 0.884 |
+| Precision macro | 0.946 | — |
+| Recall macro | 0.944 | — |
+| F1 macro | 0.943 | **0.886 ± 0.023** |
 
 Matriz de confusión en `reports/matriz_confusion.csv`; errores del holdout en `reports/errores_holdout.csv`; reporte por clase dentro de `reports/metricas.json`.
 
@@ -65,13 +67,11 @@ El análisis con probabilidades fuera de pliegue y con las 27 sondas externas es
 
 | Umbral | Cobertura de preguntas educativas | Acierto entre respondidas | Aceptación de fuera de tema |
 | --- | --- | --- | --- |
-| 0.30 | 91.4 % | 93.6 % | 14.8 % |
-| **0.35** | **88.1 %** | **94.6 %** | **7.4 %** |
-| 0.40 | 85.8 % | 94.5 % | 7.4 % |
+| 0.45 | 89.2 % | 95.0 % | 11.1 % |
+| **0.50** | **86.7 %** | **95.2 %** | **7.4 %** |
+| 0.55 | 83.1 % | 96.0 % | 7.4 % |
 
-Se mantiene **0.35**: es el menor umbral que conserva al menos 85 % de cobertura, más de 90 % de acierto entre las preguntas que responde y como máximo 10 % de aceptación de sondas. Subir el umbral hasta dejar la aceptación en 0 % (0.55) baja la cobertura a 73.9 %, por debajo de ese criterio.
-
-El 7.4 % son 2 de 27 sondas, las dos de programación añadidas en esta revisión («¿Qué es un algoritmo de ordenamiento?» y «¿Cómo declaro una variable en programación?»). Las 23 sondas originales siguen rechazadas. El valor es configurable en `ServicioTutor(umbral_confianza=...)`. La confianza **no está calibrada formalmente**: es la probabilidad del clasificador, no una garantía de acierto.
+Se mantiene **0.50**: es el menor umbral que conserva al menos 85 % de cobertura, más de 90 % de acierto entre las preguntas que responde y como máximo 10 % de aceptación de sondas. El valor vive en `UMBRAL_CONFIANZA_INICIAL`. Las puntuaciones del SVM salen de una calibración sigmoidal sobre el dataset; no miden el aprendizaje de un estudiante.
 
 ## 7. Limitaciones y uso responsable
 
