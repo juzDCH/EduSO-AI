@@ -74,7 +74,7 @@ class PruebasServicioTutor(unittest.TestCase):
         respuesta = ServicioTutor().responder("¿Qué es un proceso?")
         self.assertFalse(respuesta.requiere_reformular)
         self.assertEqual(respuesta.intencion, "procesos")
-        self.assertGreater(respuesta.confianza, 0.35)
+        self.assertGreater(respuesta.confianza, 0.50)
 
 
 if __name__ == "__main__":

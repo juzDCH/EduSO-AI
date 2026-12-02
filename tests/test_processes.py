@@ -56,5 +56,28 @@ class PruebasProcesos(unittest.TestCase):
         self.assertEqual(SimuladorProcesos().consultar().datos["procesos"], [])
 
 
+class PruebasAtributos(unittest.TestCase):
+    def test_guarda_cifras_didacticas_y_protege_un_esencial(self) -> None:
+        simulador = SimuladorProcesos()
+        creado = simulador.crear("kernel", cpu=8, memoria_mb=4, prioridad=1, tipo="sistema", esencial=True)
+        self.assertTrue(creado.ok)
+        proceso = creado.datos["procesos"][0]
+        self.assertEqual(proceso["cpu"], 8)
+        self.assertEqual(proceso["esencial"], True)
+        self.assertTrue(simulador.transicionar(1, "Listo").ok)
+        self.assertTrue(simulador.transicionar(1, "Ejecutando").ok)
+        self.assertEqual(simulador.consultar().datos["procesos"][0]["turnos"], 1)
+        pausa = simulador.pausar(1)
+        self.assertTrue(pausa.ok)
+        self.assertEqual(pausa.datos["procesos"][0]["estado"], "Esperando")
+        self.assertTrue(simulador.reanudar(1).ok)
+        self.assertEqual(simulador.consultar().datos["procesos"][0]["estado"], "Listo")
+        self.assertTrue(simulador.cambiar_prioridad(1, 0).ok)
+        self.assertTrue(simulador.transicionar(1, "Ejecutando").ok)
+        self.assertFalse(simulador.transicionar(1, "Terminado").ok)
+        self.assertEqual(simulador.consultar().datos["procesos"][0]["estado"], "Ejecutando")
+        self.assertIn("didácticos", simulador.consultar().datos["nota"])
+
+
 if __name__ == "__main__":
     unittest.main()

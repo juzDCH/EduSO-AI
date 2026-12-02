@@ -3,6 +3,19 @@
 ## Vista general
 
 ```text
+Next.js (apps/web)  ── HTTP /api/v1 ──  FastAPI (apps/api/main.py)
+                                              │
+Streamlit (app.py)  ── import directo ────────┤
+                                              ├── ServicioTutor
+                                              ├── catálogo, lecciones y métricas
+                                              └── procesos, memoria, terminal y retos
+```
+
+La sesión del laboratorio vive en la API, identificada por `X-Session-Id`. El navegador no reimplementa transiciones, comandos ni clasificación.
+
+## Vista anterior, todavía válida para Streamlit
+
+```text
 Streamlit (app.py)
    │  navegación y presentación
    ├── ServicioTutor (src/services/tutor.py)
@@ -18,10 +31,10 @@ Streamlit (app.py)
 
 ## Flujo del tutor
 
-1. El estudiante escribe una pregunta en `app.py`.
+1. El estudiante escribe una pregunta en Next.js o en Streamlit.
 2. `ServicioTutor.responder()` valida el texto (no vacío, máximo 500 caracteres).
 3. `PredictorIntenciones` vectoriza con TF-IDF (palabras + caracteres) y la Regresión Logística devuelve intención y confianza.
-4. Si la intención es `otros`, o la confianza es menor al umbral (0.35), el servicio responde con un mensaje de reformulación. Si no, toma el contenido educativo de `knowledge_base`.
+4. Si la intención es `otros`, o la puntuación es menor al umbral (0.50), el servicio responde con un mensaje de reformulación. Si no, toma el contenido educativo de `knowledge_base`.
 5. `RespuestaTutor.a_dict()` entrega datos simples (`titulo`, `explicacion`, `analogia`, `ejemplo`, `pregunta_comprobacion`, `intencion`, `confianza`, `requiere_reformular`).
 
 El modelo **clasifica**; no genera texto. El contenido educativo se edita en `src/knowledge_base.py` sin reentrenar.

@@ -20,6 +20,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
@@ -30,10 +31,12 @@ from sklearn.metrics import (
 from sklearn.model_selection import (
     StratifiedKFold,
     cross_val_predict,
-    cross_val_score,
+    cross_validate,
     train_test_split,
 )
+from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import FeatureUnion, Pipeline
+from sklearn.svm import LinearSVC
 
 from src.preprocess import normalizar_texto
 
@@ -77,20 +80,30 @@ def construir_vectorizador(usar_caracteres: bool = True) -> FeatureUnion | Tfidf
     )
 
 
-def construir_pipeline(usar_caracteres: bool = True) -> Pipeline:
-    """Flujo TF-IDF + Regresión Logística, con probabilidades interpretables."""
+def _regresion_logistica() -> LogisticRegression:
+    return LogisticRegression(
+        max_iter=2000,
+        class_weight="balanced",
+        C=4.0,
+        random_state=RANDOM_STATE,
+    )
+
+
+def _svm_lineal() -> CalibratedClassifierCV:
+    """SVM lineal con puntuaciones sigmoidales para poder aplicar el umbral.
+
+    La calibración no convierte esas puntuaciones en confianza sobre estudiantes.
+    """
+    base = LinearSVC(class_weight="balanced", C=1.0, random_state=RANDOM_STATE, dual="auto")
+    return CalibratedClassifierCV(base, cv=3)
+
+
+def construir_pipeline(usar_caracteres: bool = True, clasificador: object | None = None) -> Pipeline:
+    """TF-IDF más el clasificador indicado. Por defecto, regresión logística."""
     return Pipeline(
         [
             ("vectorizador", construir_vectorizador(usar_caracteres)),
-            (
-                "clasificador",
-                LogisticRegression(
-                    max_iter=2000,
-                    class_weight="balanced",
-                    C=4.0,
-                    random_state=RANDOM_STATE,
-                ),
-            ),
+            ("clasificador", clasificador if clasificador is not None else _regresion_logistica()),
         ]
     )
 
@@ -98,6 +111,8 @@ def construir_pipeline(usar_caracteres: bool = True) -> Pipeline:
 MODELOS_CANDIDATOS = {
     "tfidf_palabras_lr": lambda: construir_pipeline(usar_caracteres=False),
     "tfidf_palabras_caracteres_lr": lambda: construir_pipeline(usar_caracteres=True),
+    "tfidf_palabras_caracteres_nb": lambda: construir_pipeline(True, MultinomialNB(alpha=0.5)),
+    "tfidf_palabras_caracteres_svm": lambda: construir_pipeline(True, _svm_lineal()),
 }
 
 
@@ -236,7 +251,10 @@ def _top_palabras_por_tema(modelo: Pipeline, limite: int = 10) -> pd.DataFrame:
         vocabulario = vectorizador.transformer_list[0][1].get_feature_names_out()
     else:
         vocabulario = vectorizador.get_feature_names_out()
-    coeficientes = modelo.named_steps["clasificador"].coef_
+    clasificador = modelo.named_steps["clasificador"]
+    if not hasattr(clasificador, "coef_"):
+        return pd.DataFrame(columns=["intencion", "posicion", "palabra", "peso"])
+    coeficientes = clasificador.coef_
     filas = []
     for indice_clase, clase in enumerate(modelo.classes_):
         pesos = coeficientes[indice_clase][: len(vocabulario)]
@@ -279,18 +297,19 @@ def entrenar(
     comparacion = []
     for nombre, fabrica in MODELOS_CANDIDATOS.items():
         modelo = fabrica()
-        puntajes_f1 = cross_val_score(
-            modelo, datos["pregunta"], datos["intencion"], cv=pliegues, scoring="f1_macro"
-        )
-        puntajes_exactitud = cross_val_score(
-            modelo, datos["pregunta"], datos["intencion"], cv=pliegues, scoring="accuracy"
+        puntajes = cross_validate(
+            modelo,
+            datos["pregunta"],
+            datos["intencion"],
+            cv=pliegues,
+            scoring={"f1_macro": "f1_macro", "accuracy": "accuracy"},
         )
         comparacion.append(
             {
                 "modelo": nombre,
-                "f1_macro_media": float(puntajes_f1.mean()),
-                "f1_macro_desviacion": float(puntajes_f1.std()),
-                "accuracy_media": float(puntajes_exactitud.mean()),
+                "f1_macro_media": float(puntajes["test_f1_macro"].mean()),
+                "f1_macro_desviacion": float(puntajes["test_f1_macro"].std()),
+                "accuracy_media": float(puntajes["test_accuracy"].mean()),
             }
         )
     comparacion.sort(key=lambda fila: fila["f1_macro_media"], reverse=True)
@@ -402,6 +421,7 @@ def entrenar(
         "precision_macro": float(precision_macro),
         "recall_macro": float(recall_macro),
         "f1_macro": float(f1_macro),
+        "f1_weighted": float(informe["weighted avg"]["f1-score"]),
         "reporte_por_intencion": informe,
         "umbral": analisis_umbral,
         "modelo": model_label,

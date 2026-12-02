@@ -1,7 +1,7 @@
 real,archivos,comandos,kernel,memoria,otros,procesos
 archivos,14,0,0,0,0,0
-comandos,0,13,0,0,0,1
+comandos,0,14,0,0,0,0
 kernel,0,0,12,1,1,1
 memoria,0,0,0,14,1,0
 otros,1,0,0,0,14,0
-procesos,1,0,0,0,0,13
+procesos,0,0,0,0,0,14

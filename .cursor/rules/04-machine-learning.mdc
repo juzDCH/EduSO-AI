@@ -1,0 +1,7 @@
+---
+description: Cómo tratar dataset, entrenamiento e inferencia.
+globs: src/train.py,src/predictor.py,src/preprocess.py,ai/**,reports/**
+alwaysApply: false
+---
+
+Entrena con `python -m src.train` y lee las cifras de `reports/`. No edites `metricas.json` a mano. El umbral y la puntuación calibrada no miden lo que el estudiante aprendió. No cambies las etiquetas del dataset sin reentrenar.

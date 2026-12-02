@@ -24,7 +24,11 @@ class PruebasMemoria(unittest.TestCase):
         liberado = self.memoria.liberar(1)
         self.assertTrue(liberado.ok)
         self.assertEqual(liberado.datos["bloques"], [
-            {"id": 2, "proceso_id": 2, "megabytes": 25},
+            {"id": 2, "proceso_id": 2, "megabytes": 25, "inicio_mb": 40},
+        ])
+        self.assertEqual(liberado.datos["huecos"], [
+            {"inicio_mb": 0, "megabytes": 40},
+            {"inicio_mb": 65, "megabytes": 35},
         ])
         self.assertEqual(liberado.datos["libre_mb"], 75)
         json.dumps(liberado.a_dict())
@@ -47,6 +51,19 @@ class PruebasMemoria(unittest.TestCase):
         self.assertFalse(self.memoria.liberar(99).ok)
         self.assertFalse(self.memoria.liberar(True).ok)
         self.assertEqual(self.memoria.consultar().datos, antes)
+
+    def test_la_fragmentacion_impide_un_bloque_aunque_sobre_suma(self) -> None:
+        self.memoria.asignar(1, 30)
+        self.memoria.asignar(2, 10)
+        self.memoria.asignar(3, 30)
+        self.memoria.asignar(4, 10)
+        self.memoria.asignar(5, 20)
+        self.memoria.liberar(2)
+        self.memoria.liberar(4)
+        resultado = self.memoria.asignar(6, 15)
+        self.assertFalse(resultado.ok)
+        self.assertIn("fragmentación", resultado.mensaje)
+        self.assertEqual(resultado.datos["libre_mb"], 20)
 
     def test_sesiones_independientes(self) -> None:
         self.memoria.asignar(1, 10)

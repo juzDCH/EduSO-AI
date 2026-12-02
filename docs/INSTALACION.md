@@ -12,7 +12,7 @@ Preparación del proyecto en el equipo donde se revisó, el 01/12/2026. No susti
 | joblib | 1.6.0 |
 | streamlit | 1.67.0 |
 | Modelo | `models/modelo_nlp.joblib` ya existía; no hizo falta reentrenar para probar el tutor |
-| Pruebas | `python -m unittest discover -s tests -v` → 38 pruebas, 0 fallos |
+| Pruebas | `python -m unittest discover -s tests -v` → 69 pruebas, 0 fallos |
 | Consola | `python -m src.cli --modulos` lista los cinco módulos como listos |
 | Tutor | `python -m src.cli "¿Qué es un proceso?"` responde el tema procesos con confianza 99 % |
 

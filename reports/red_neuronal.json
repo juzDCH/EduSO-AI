@@ -1,0 +1,24 @@
+{
+  "generado_utc": "2026-12-01T07:36:05.751127+00:00",
+  "arquitectura": "tfidf + densa(64) + relu + densa(32) + relu + softmax",
+  "optimizador": "adam",
+  "perdida": "entropia_cruzada",
+  "semilla": 42,
+  "ejemplos_entrenamiento": 345,
+  "ejemplos_prueba": 87,
+  "accuracy": 0.8850574712643678,
+  "precision_macro": 0.8995666642725467,
+  "recall_macro": 0.8880952380952382,
+  "f1_macro": 0.8859290389810411,
+  "f1_weighted": 0.8852630770326676,
+  "clases": [
+    "archivos",
+    "comandos",
+    "kernel",
+    "memoria",
+    "otros",
+    "procesos"
+  ],
+  "dominio_conceptual": "no_entrenado",
+  "nota": "Esta red clasifica la intención de la pregunta sobre el corpus del proyecto. No estima si un estudiante es principiante, intermedio o avanzado: no hay etiquetas de alumnos."
+}

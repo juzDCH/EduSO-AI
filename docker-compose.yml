@@ -1,0 +1,40 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      EDUSO_SQLITE: /app/data/eduso.sqlite
+      EDUSO_MYSQL_HOST: ${EDUSO_MYSQL_HOST:-}
+      EDUSO_MYSQL_PORT: ${EDUSO_MYSQL_PORT:-3306}
+      EDUSO_MYSQL_USER: ${EDUSO_MYSQL_USER:-eduso}
+      EDUSO_MYSQL_PASSWORD: ${EDUSO_MYSQL_PASSWORD:-}
+      EDUSO_MYSQL_DATABASE: ${EDUSO_MYSQL_DATABASE:-eduso}
+      EDUSO_DEMO_PASSWORD: ${EDUSO_DEMO_PASSWORD:-eduso-demo}
+    volumes:
+      - eduso-data:/app/data
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+  mysql:
+    image: mysql:8.4
+    profiles: ["mysql"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${EDUSO_MYSQL_ROOT_PASSWORD:-eduso-demo}
+      MYSQL_DATABASE: ${EDUSO_MYSQL_DATABASE:-eduso}
+      MYSQL_USER: ${EDUSO_MYSQL_USER:-eduso}
+      MYSQL_PASSWORD: ${EDUSO_MYSQL_PASSWORD:-eduso-demo}
+    ports:
+      - "3306:3306"
+
+volumes:
+  eduso-data:

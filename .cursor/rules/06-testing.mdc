@@ -1,0 +1,7 @@
+---
+description: Qué debe seguir cubierto por pruebas.
+globs: tests/**/*.py
+alwaysApply: false
+---
+
+Al cambiar transiciones, comandos, planificación, misiones o el tutor, amplía `tests/` y ejecuta `python -m unittest discover -s tests -v`. No debilites una prueba para ocultar un fallo. En Windows, el arranque de pruebas que importan pandas debe anular `platform._wmi` antes de ese import.

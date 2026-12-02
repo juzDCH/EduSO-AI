@@ -475,6 +475,13 @@ def mostrar_procesos() -> None:
     for proceso in procesos:
         with st.container(border=True):
             st.markdown(f"**{proceso['id']}. {proceso['nombre']}** — {proceso['estado']}")
+            st.caption(
+                f"CPU didáctica {proceso.get('cpu', 0)} % · "
+                f"memoria {proceso.get('memoria_mb', 0)} MB · "
+                f"prioridad {proceso.get('prioridad', 0)} · "
+                f"turnos {proceso.get('turnos', 0)} · "
+                f"{'esencial' if proceso.get('esencial') else 'no esencial'}"
+            )
             if proceso["estado"] == "Terminado":
                 st.caption("Ya terminó. No admite otra transición.")
                 continue
@@ -559,6 +566,42 @@ def mostrar_memoria() -> None:
                 st.session_state["aviso_memoria"] = (resultado.ok, resultado.mensaje)
                 st.rerun()
     st.button("Vaciar memoria", on_click=reiniciar_memoria)
+    mostrar_memoria_virtual()
+
+
+def mostrar_memoria_virtual() -> None:
+    from src.modules.memoria_virtual import MemoriaVirtual
+
+    st.divider()
+    st.subheader("Memoria virtual")
+    st.caption(
+        "Otro modelo: 6 páginas y 4 marcos. FIFO manda la página más antigua a un disco ficticio. "
+        "No es la RAM de 100 MB ni el disco de esta computadora."
+    )
+    if "memoria_virtual" not in st.session_state:
+        st.session_state["memoria_virtual"] = MemoriaVirtual()
+    virtual = st.session_state["memoria_virtual"]
+    aviso = st.session_state.get("aviso_virtual")
+    if aviso:
+        (st.success if aviso[0] else st.warning)(str(aviso[1]))
+    datos = virtual.consultar().datos
+    st.write(
+        f"Fallos {datos['fallos']} · aciertos {datos['aciertos']} · intercambios {datos['intercambios']}"
+    )
+    pagina = st.number_input("Página", min_value=0, max_value=5, step=1, value=0, key="pagina_virtual")
+    if st.button("Acceder a la página"):
+        resultado = virtual.acceder(int(pagina))
+        st.session_state["aviso_virtual"] = (resultado.ok, resultado.mensaje)
+        st.rerun()
+    for marco in datos["marcos"]:
+        ocupante = "libre" if marco["pagina"] is None else f"página {marco['pagina']}"
+        st.write(f"Marco {marco['marco']}: {ocupante}")
+    disco = datos["intercambio"]
+    st.write("Intercambio: " + (", ".join(f"página {item['pagina']}" for item in disco) or "vacío"))
+    if st.button("Reiniciar memoria virtual"):
+        virtual.reiniciar()
+        st.session_state["aviso_virtual"] = (True, "La memoria virtual volvió al estado inicial.")
+        st.rerun()
 
 
 def main() -> None:

@@ -1,0 +1,7 @@
+---
+description: Convenciones de la interfaz Next.js.
+globs: apps/web/**/*.{ts,tsx,css}
+alwaysApply: false
+---
+
+Componentes en PascalCase y funciones en camelCase. Textos de la interfaz en español. No marques un módulo como listo si `listar_modulos()` no lo dice. No instales una dependencia solo porque el enunciado la nombra.
