@@ -1,0 +1,6 @@
+---
+description: Contexto de EduSO AI para cualquier archivo del repositorio.
+alwaysApply: true
+---
+
+EduSO AI enseña Sistemas Operativos con simulación y un clasificador de texto. Conserva Streamlit y la API Python. No inventes métricas, testimonios ni unidades U1–U5. No ejecutes comandos del estudiante en el sistema anfitrión. No presentes reglas como si fueran el modelo.

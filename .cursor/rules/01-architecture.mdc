@@ -1,0 +1,6 @@
+---
+description: Límites entre Next.js, FastAPI y los módulos de src.
+alwaysApply: true
+---
+
+La interfaz vive en `apps/web` y llama a `apps/api`. La clasificación, los simuladores y las misiones viven en `src/`. La API devuelve `{ok, mensaje, datos}`. No dupliques esa lógica en TypeScript ni añadas servicios externos de pago.

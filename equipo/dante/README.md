@@ -10,8 +10,8 @@ Esta parte ya está integrada en `main`:
 - Dataset propio de **360 preguntas** educativas (72 por tema) + **72 ejemplos de rechazo** + **27 sondas** para el umbral.
 - Preprocesamiento reproducible (tildes, mayúsculas, puntuación, espacios), visible en el tutor y en `reports/muestra_preprocesamiento.csv`.
 - Modelo TF-IDF (palabras + caracteres) + Regresión Logística, comparado contra la variante de solo palabras.
-- Validación cruzada 5 pliegues: **F1 macro 0.881 ± 0.014**. Holdout: accuracy **0.920**, F1 **0.920**.
-- Umbral **0.35** elegido con cobertura 88.1 %, acierto 94.6 % y 7.4 % de aceptación de sondas fuera de tema.
+- Validación cruzada 5 pliegues: **F1 macro 0.886 ± 0.023**. Holdout: accuracy **0.943**, F1 **0.943**. El modelo elegido es SVM lineal.
+- Umbral **0.50**: cobertura 86.7 %, acierto 95.2 % y 7.4 % de aceptación de sondas fuera de tema.
 - Ejemplos añadidos para separar kernel/archivos, memoria/procesos y comandos/archivos. La pila de un proceso quedó etiquetada como memoria.
 - Servicio del tutor con validación de entrada y respuesta de rechazo para temas ajenos.
 - 38 pruebas automáticas del repositorio y ficha del modelo en `docs/MODELO.md`.

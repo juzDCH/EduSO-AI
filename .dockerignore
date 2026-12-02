@@ -1,0 +1,9 @@
+.git
+.venv
+venv
+__pycache__
+.next
+node_modules
+apps/web/node_modules
+apps/web/.next
+data/*.sqlite

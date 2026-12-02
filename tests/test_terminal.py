@@ -21,6 +21,9 @@ class PruebasTerminal(unittest.TestCase):
         self.assertIn("mis tareas/", self.terminal.ejecutar("ls").datos["salida"].splitlines())
         self.assertEqual(self.terminal.ejecutar("cd /../../").datos["ruta_actual"], "/")
         self.assertEqual(self.terminal.ejecutar("cd").datos["ruta_actual"], "/home/estudiante")
+        self.assertTrue(self.terminal.ejecutar('rm "/home/estudiante/mis tareas/notas.txt"').ok)
+        self.assertNotIn("notas.txt", self.terminal.ejecutar('ls "/home/estudiante/mis tareas"').datos["salida"])
+        self.assertFalse(self.terminal.ejecutar("rm documentos").ok)
 
     def test_clear_solicita_limpiar_sin_cambiar_el_estado(self) -> None:
         self.assertTrue(self.terminal.ejecutar("cd documentos").ok)
@@ -38,7 +41,7 @@ class PruebasTerminal(unittest.TestCase):
             "", "pwd extra", "mkdir", "touch a b", "ls -l", "cd ''", 'cd "abierta',
             "cd inexistente/..", "cd bienvenida.txt/..", "mkdir inexistente/hijo",
             "mkdir bienvenida.txt", "touch documentos", "touch archivo/",
-            "mkdir /", "touch .", "cd /etc", "rm bienvenida.txt",
+            "mkdir /", "touch .", "cd /etc",
             "touch prohibido; pwd", "touch prohibido > salida",
         )
         for comando in comandos_invalidos:

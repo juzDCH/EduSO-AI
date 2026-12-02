@@ -9,7 +9,7 @@ from src.knowledge_base import ContenidoEducativo, obtener_contenido
 from src.predictor import PredictorIntenciones
 
 
-UMBRAL_CONFIANZA_INICIAL = 0.35
+UMBRAL_CONFIANZA_INICIAL = 0.50
 LONGITUD_MAXIMA_PREGUNTA = 500
 INTENCION_RECHAZO = "otros"
 

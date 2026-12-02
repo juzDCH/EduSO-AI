@@ -1,0 +1,7 @@
+---
+description: Convenciones de la API y los módulos Python.
+globs: apps/api/**/*.py,src/**/*.py
+alwaysApply: false
+---
+
+Funciones en snake_case, clases en PascalCase y tipos explícitos. Valida la entrada. Una sesión inválida responde 400. Si falta el modelo, responde 503 e indica `python -m src.train`.

@@ -2,7 +2,5 @@ pregunta,intencion_real,intencion_predicha
 ¿Qué es el núcleo híbrido de Windows?,kernel,memoria
 ¿Qué es la swap en Linux?,memoria,otros
 ¿Qué es un proceso demonio o daemon?,kernel,procesos
-¿Cómo termino un proceso desde la terminal?,comandos,procesos
 ¿Qué es una novela?,otros,archivos
 ¿Qué es POSIX?,kernel,otros
-¿Qué diferencia hay entre planificación apropiativa y no apropiativa?,procesos,archivos
