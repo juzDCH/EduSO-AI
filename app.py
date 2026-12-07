@@ -299,6 +299,17 @@ def reiniciar_terminal() -> None:
     st.session_state["historial_terminal"] = []
 
 
+def conectar_terminal(terminal) -> None:
+    """Enlaza ps, top, free y kill con los laboratorios de esta sesión, como hace la API."""
+    simulador = obtener_procesos()
+    memoria = obtener_memoria()
+    terminal.contexto = {
+        "procesos": simulador.consultar().datos["procesos"],
+        "memoria": memoria.consultar().datos,
+    }
+    terminal.al_finalizar = lambda pid: simulador.transicionar(pid, "Terminado")
+
+
 def mostrar_terminal() -> None:
     modulo = buscar_modulo("terminal")
     if modulo is None or not modulo["listo"]:
@@ -309,8 +320,13 @@ def mostrar_terminal() -> None:
     st.caption(f"{modulo['resumen']} Responsable: {modulo['responsable']}.")
     st.write(
         "La sesión empieza en `/home/estudiante`, donde ya hay `documentos/` y `bienvenida.txt`. "
-        "Puedes usar `pwd`, `ls`, `cd`, `mkdir`, `touch` y `clear`. "
-        "Nada de esto se ejecuta en tu computadora."
+        "Escribe `help` para ver los comandos: archivos (`pwd`, `ls`, `cd`, `mkdir`, `touch`, `cat`, "
+        "`cp`, `mv`, `rm`), sistema (`ps`, `top`, `free`, `df`, `kill`, `whoami`) y sesión "
+        "(`echo`, `history`, `clear`). Nada de esto se ejecuta en tu computadora."
+    )
+    st.caption(
+        "`ps`, `top` y `kill` usan los procesos que creaste en Procesos; `free` usa la RAM "
+        "ficticia de Memoria."
     )
 
     historial: list[dict[str, str | bool]] = st.session_state.setdefault("historial_terminal", [])
@@ -332,6 +348,7 @@ def mostrar_terminal() -> None:
         enviar = st.form_submit_button("Ejecutar", type="primary")
 
     if enviar:
+        conectar_terminal(terminal)
         resultado = terminal.ejecutar(linea)
         datos = resultado.datos
         if datos.get("limpiar_pantalla"):
